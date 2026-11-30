@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="ha" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manhajar Ramli</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#0d9488">
+    <meta property="og:title" content="Manhajar Ramli - Ilimin Ramli da fassarar AI">
+    <meta property="og:description" content="Zuba Ramli, ka sami fassarar gidaje 16 da shawara. Biya sau ɗaya, amfani har abada.">
+    <meta property="og:image" content="https://abubakarsaddishuaibu-blip.github.io/ramli-/icon-512.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0f1715;
+            color: #e2e8f0;
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+        }
+        .bg-teal-card {
+            background: linear-gradient(145deg, #112e2b, #0b1f1d);
+            border: 1px solid #14532d;
+        }
+        .btn-dots {
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-dots:hover {
+            transform: scale(1.05);
+        }
+        .active-dot {
+            background-color: #0d9488;
+            color: #ffffff;
+            border-color: #2dd4bf;
+        }
+        .ltr-lock { direction: ltr; }
+        .modal-blur {
+            backdrop-filter: blur(8px);
+        }
+        .pricing-card {
+            background: linear-gradient(160deg, #112e2b 0%, #081715 100%);
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            border-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-10">
+
+    <!-- Rajista / Shiga -->
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur">
+        <div class="bg-teal-950 border-2 border-teal-600/80 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="text-right mb-2"><select onchange="setLang(this.value)" class="lang-sel text-xs text-teal-950 font-bold rounded px-1.5 py-1 bg-amber-300"><option value="ha">Hausa</option><option value="en">English</option><option value="ar">العربية</option></select></div>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto rounded-full bg-teal-800/50 border border-teal-400 flex items-center justify-center text-teal-300 text-2xl mb-2"><i class="fa-solid fa-shapes"></i></div>
+                <h2 class="text-xl font-bold text-teal-300" id="auth-title"><span data-i18n="s0">Shiga</span></h2>
+                <p class="text-xs text-teal-200/70 mt-1"><span data-i18n="s1">Ilimin Ramli da fassarar AI</span></p>
+            </div>
+            <div class="space-y-3">
+                <div id="a-name-wrap" class="hidden">
+                    <label class="block text-xs text-teal-200 mb-1"><span data-i18n="s2">Suna</span></label>
+                    <input type="text" id="a-name" autocomplete="name" class="w-full bg-teal-900/80 border border-teal-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-teal-200 mb-1"><span data-i18n="s3">Imel</span></label>
+                    <input type="email" id="a-email" autocomplete="email" class="w-full bg-teal-900/80 border border-teal-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-teal-200 mb-1"><span data-i18n="s4">Kalmar sirri (aƙalla haruffa 6)</span></label>
+                    <input type="password" id="a-pass" autocomplete="current-password" class="w-full bg-teal-900/80 border border-teal-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                </div>
+                <button id="auth-submit" onclick="handleAuth()" class="w-full py-3 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-lg text-sm transition"><span data-i18n="s0">Shiga</span></button>
+                <button id="auth-switch" onclick="toggleAuthForms()" class="w-full text-xs text-teal-300 underline pt-1"><span data-i18n="s5">Ba ka da asusu? Yi rajista</span></button>
+                <p id="auth-msg" class="text-xs text-rose-300 text-center"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sayen kiredit -->
+    <div id="pay-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur">
+        <div class="bg-teal-950 border-2 border-amber-500/70 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-amber-300"><i class="fa-solid fa-coins"></i> <span data-i18n="s6">Sayi kiredit</span></h2>
+                <button onclick="closePay()" class="text-teal-300 px-2 text-lg">✕</button>
+            </div>
+            <p class="text-sm text-teal-100"><span data-i18n="s7">Kiredit</span> <strong class="text-amber-300">3</strong> <span data-i18n="s8">ake cirewa ga kowace tambaya. Kana da:</span> <strong id="modal-credits" class="text-amber-300">0</strong> <span data-i18n="s9">kiredit.</span></p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="startPayment(500)" class="pricing-card rounded-xl p-3 text-center">
+                    <div class="text-lg font-extrabold text-amber-400">₦500</div>
+                    <div class="text-[11px] text-teal-200"><span data-i18n="s45">Kiredit 20 · tambayoyi 6</span></div>
+                </button>
+                <button onclick="startPayment(1000)" class="pricing-card rounded-xl p-3 text-center">
+                    <div class="text-lg font-extrabold text-amber-400">₦1,000</div>
+                    <div class="text-[11px] text-teal-200"><span data-i18n="s46">Kiredit 40 · tambayoyi 13</span></div>
+                </button>
+                <button onclick="startPayment(2000)" class="pricing-card rounded-xl p-3 text-center">
+                    <div class="text-lg font-extrabold text-amber-400">₦2,000</div>
+                    <div class="text-[11px] text-teal-200"><span data-i18n="s47">Kiredit 80 · tambayoyi 26</span></div>
+                </button>
+                <button onclick="startPayment(5000)" class="pricing-card rounded-xl p-3 text-center">
+                    <div class="text-lg font-extrabold text-amber-400">₦5,000</div>
+                    <div class="text-[11px] text-teal-200"><span data-i18n="s48">Kiredit 200 · tambayoyi 66</span></div>
+                </button>
+                <button onclick="startPayment(10000)" class="pricing-card rounded-xl p-3 text-center">
+                    <div class="text-lg font-extrabold text-amber-400">₦10,000</div>
+                    <div class="text-[11px] text-teal-200"><span data-i18n="s49">Kiredit 400 · tambayoyi 133</span></div>
+                </button>
+            </div>
+            <p class="text-[11px] text-teal-300/70"><span data-i18n="s10">Kiredit ba ya ƙarewa a lokaci, kuma abin da ya rage yana nan idan ka sake sayen. Sayen yana wucewa ta Paystack.</span></p>
+            <p id="pay-msg" class="text-xs text-rose-300"></p>
+        </div>
+    </div>
+
+    <!-- Sashen Admin -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80 modal-blur">
+        <div class="bg-teal-950 border-2 border-amber-500/60 rounded-2xl w-full max-w-2xl max-h-[94vh] overflow-y-auto p-3 text-teal-100" dir="ltr">
+            <div class="flex justify-between items-center mb-2">
+                <b class="text-sm text-amber-300"><i class="fa-solid fa-user-shield"></i> Sashen Admin</b>
+                <button onclick="closeAdmin()" class="text-teal-300 px-2 text-lg">✕</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-xs mb-3">
+                <button id="adm-tab-stats" onclick="adminTab('stats')" class="py-2 rounded-lg border">Bayani</button>
+                <button id="adm-tab-users" onclick="adminTab('users')" class="py-2 rounded-lg border">Masu amfani</button>
+                <button id="adm-tab-pays" onclick="adminTab('pays')" class="py-2 rounded-lg border">Sayen kiredit</button>
+            </div>
+            <p id="adm-msg" class="text-xs text-rose-300 mb-2"></p>
+            <div id="adm-stats"></div>
+            <div id="adm-users" class="hidden">
+                <div class="flex gap-2 mb-2">
+                    <input id="adm-search" placeholder="Nemi imel..." onkeydown="if(event.key==='Enter')adminLoadUsers()" class="flex-1 bg-teal-900/80 border border-teal-700 rounded-lg p-2 text-xs text-white">
+                    <button onclick="adminLoadUsers()" class="px-3 bg-teal-600 text-white rounded-lg text-xs">Nemi</button>
+                </div>
+                <div id="adm-users-list" class="text-xs"></div>
+            </div>
+            <div id="adm-pays" class="hidden text-xs"></div>
+        </div>
+    </div>
+
+    <!-- Saitin Gemini API Key -->
+    <div id="key-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur">
+        <div class="bg-teal-950 border-2 border-teal-600/80 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center">
+                <h2 class="text-base font-bold text-amber-300"><i class="fa-solid fa-key"></i> <span data-i18n="key_title">Gemini API Key (kyauta)</span></h2>
+                <button onclick="closeKey()" class="text-teal-300 px-2 text-lg">✕</button>
+            </div>
+<div class="flex items-center justify-between flex-wrap gap-2">
+                <label for="custom-api-key" class="text-xs font-bold text-amber-300"><i class="fa-solid fa-key text-amber-400"></i> <span data-i18n="s15">Gemini API Key naka (kyauta) don fassarar AI:</span></label>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg font-semibold"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="s16">Ɗauko key a Google AI Studio</span></a>
+            </div>
+            <div class="flex gap-2">
+                <input type="password" id="custom-api-key" autocomplete="off" placeholder="AIza..." class="w-full bg-teal-900/90 border border-teal-600 rounded-lg p-3 text-xs text-teal-100 focus:outline-none focus:border-amber-400">
+                <button onclick="toggleApiKeyVisibility()" class="px-4 py-2 bg-teal-800 hover:bg-teal-700 text-teal-200 text-xs rounded-lg border border-teal-600"><i id="eye-icon" class="fa-solid fa-eye"></i></button>
+            </div>
+            <p class="text-[11px] text-teal-300/70"><span data-i18n="s17">Key ɗin yana a wayarka kawai, ba ma adana shi a wani wuri. Zuba Ramli da bayanin gidaje 16 suna aiki ba tare da shi ba; key ɗin don fassarar AI ne kawai.</span></p>
+        
+            <button onclick="closeKey()" class="w-full py-3 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-lg text-sm" data-i18n="key_save">Adana</button>
+        </div>
+    </div>
+
+    <!-- Tarihin bincike -->
+    <div id="history-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur">
+        <div class="bg-teal-950 border-2 border-teal-600/80 rounded-2xl max-w-md w-full p-4 shadow-2xl max-h-[88vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-2"><b class="text-teal-300 text-sm" data-i18n="hist_title">Tarihin Bincike</b><button onclick="closeHistory()" class="text-teal-300 px-2 text-lg">✕</button></div>
+            <input id="history-search" oninput="renderHistoryList()" data-i18n-ph="h_search" placeholder="Nemi suna ko tambaya..." class="w-full mb-3 bg-teal-900/80 border border-teal-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-teal-400">
+            <div id="history-list" class="text-xs text-teal-100"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full bg-teal-950/90 border-b border-teal-800/50 py-3 px-4 sm:px-6 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto flex justify-between items-center flex-wrap gap-3">
+            <div class="flex items-center gap-3">
+                <button onclick="openDrawer()" aria-label="menu" class="w-11 h-11 rounded-xl bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 flex flex-col gap-1.5 items-center justify-center shrink-0"><span class="w-6 h-0.5 bg-teal-200"></span><span class="w-6 h-0.5 bg-teal-200"></span><span class="w-6 h-0.5 bg-teal-200"></span></button>
+                <div class="w-10 h-10 rounded-full bg-teal-800/40 border border-teal-400 flex items-center justify-center text-teal-300 text-xl font-bold">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg font-bold text-teal-300 leading-none"><span data-i18n="s11">Zauren Bincike na Ilimin Ramli</span></h1>
+                    </div>
+                    <p class="text-xs text-teal-200/60 mt-1"><span data-i18n="s12">Malamin Zaure - Premium Geomancy Platform</span></p>
+                </div>
+            </div>
+
+            <!-- Install App (PWA), User Balance, WhatsApp Contact & Profile Widget -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <select onchange="setLang(this.value)" class="lang-sel text-xs text-teal-950 font-bold rounded px-1.5 py-1 bg-amber-300"><option value="ha">Hausa</option><option value="en">English</option><option value="ar">العربية</option></select>
+                <button onclick="go('fchats')" aria-label="chat" class="relative px-2.5 py-1.5 text-sm bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 rounded-lg">💬<span id="chatDot" class="hidden absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-red-500 border border-white"></span></button>
+                <button id="adminBtn" onclick="openAdmin()" title="Admin" class="hidden px-2.5 py-1.5 text-xs bg-teal-900/80 border border-amber-400/60 rounded-lg text-amber-300"><i class="fa-solid fa-user-shield"></i></button>
+                <button onclick="openKey()" data-i18n-title="key_btn" class="relative px-2.5 py-1.5 text-xs bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 rounded-lg text-amber-300 transition"><i class="fa-solid fa-key"></i><span id="key-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500"></span></button>
+                <button onclick="openHistory()" data-i18n-title="hist_btn" class="px-2.5 py-1.5 text-xs bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 rounded-lg text-teal-200 transition"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                <!-- App Install Prompt Button (PWA Trigger) -->
+                <button id="pwa-install-btn" onclick="installAppDirectly()" class="bg-emerald-500 hover:bg-emerald-400 text-teal-950 font-extrabold text-xs px-3 py-1.5 rounded-lg border border-emerald-300 shadow-md transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span><span data-i18n="s13">INSTALL APP (APK / PWA)</span></span>
+                </button>
+
+                <!-- Direct WhatsApp Contact Button -->
+                <a href="https://wa.me/2348143339656?text=Sannu%20Malamin%20Zaure,%20ina%20bu%C9%97atar%20magana%20da%20kai." target="_blank" rel="noopener noreferrer" class="bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/60 px-2.5 py-1.5 rounded-lg text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </a>
+
+                <button onclick="openPay()" class="bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/50 px-3 py-1.5 rounded-lg text-amber-300 font-bold text-xs flex items-center gap-2 transition">
+                    <i class="fa-solid fa-coins text-amber-400"></i>
+                    <span><span data-i18n="s14">Kiredit:</span> <span id="credit-display">0</span></span>
+                    <i class="fa-solid fa-circle-plus text-amber-400"></i>
+                </button>
+
+                <div id="user-profile-badge" class="hidden text-xs bg-teal-900/80 border border-teal-600/60 px-3 py-1.5 rounded-lg text-teal-200 font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-circle text-amber-400"></i> <span id="header-user-name"><span data-i18n="s2">Suna</span></span>
+                </div>
+                <button onclick="logoutUser()" class="px-2.5 py-1.5 text-xs bg-rose-900/60 hover:bg-rose-800 border border-rose-600/50 rounded-lg text-rose-100 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Guide modal -->
+    <div id="guide-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur" onclick="if(event.target===this)closeGuide()">
+        <div class="bg-teal-card rounded-2xl p-5 w-full max-w-md border border-teal-600/60">
+            <div class="flex justify-between items-center pb-3 border-b border-teal-800/60"><h3 data-t="guide" class="text-lg font-black text-teal-200"></h3><button onclick="closeGuide()" class="w-9 h-9 rounded-full bg-teal-900/80 text-teal-200">✕</button></div>
+            <div id="guideBody" class="py-3 space-y-2 text-xs leading-relaxed text-teal-100"></div>
+        </div>
+    </div>
+    <!-- Blocked users -->
+  <div id="blockModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-3">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md max-h-[80vh] rounded-3xl p-5 flex flex-col">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800"><h3 data-t="navBlocked" class="text-lg font-black"></h3><button onclick="closeModal('blockModal')" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800">✕</button></div>
+      <div id="blockList" class="flex-1 overflow-y-auto py-3 space-y-2"></div>
+    </div>
+  </div>
+  <input id="avIn" type="file" accept="image/*" class="hidden" onchange="pickAvatar(this)">
+
+  
+    <!-- Menu drawer -->
+    <div id="dBack" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/60 z-[60]"></div>
+    <aside id="drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-[#0b1f1d] border-r border-teal-800 z-[70] -translate-x-full transition-transform shadow-2xl flex flex-col justify-between text-teal-100">
+        <div class="overflow-y-auto min-h-0">
+            <div class="bg-[#1F6B43] text-white p-5 flex items-center justify-between"><div class="flex items-center gap-3 min-w-0"><div id="dAv" class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center font-black shrink-0 overflow-hidden"></div><div class="min-w-0"><div class="font-black text-base">Manhajar Ramli</div><div id="userMail" class="text-xs text-green-100 break-all"></div></div></div><button onclick="closeDrawer()">✕</button></div>
+            <nav class="p-3 space-y-1 text-sm font-semibold">
+                <button onclick="go('home');closeDrawer()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🕰️ <span data-t="navHome"></span></button>
+                <button onclick="go('cast');closeDrawer()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🏠 <span data-t="navCast"></span></button>
+                <button onclick="go('fchats');closeDrawer()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">💬 <span data-t="navChats"></span></button>
+                <button onclick="closeDrawer();changeName()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">✏️ <span data-t="navName"></span></button>
+                <button onclick="go('salat');closeDrawer()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🕌 <span data-t="navSalat"></span></button>
+                <button onclick="closeDrawer();$('avIn').click()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">📷 <span data-t="navAvatar"></span></button>
+                <button onclick="closeDrawer();openBlocked()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🚫 <span data-t="navBlocked"></span></button>
+                <button id="navAdmin" onclick="closeDrawer();openAdmin()" class="hidden w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🛡️ <span data-t="navAdmin"></span></button>
+                <button onclick="enableNotif()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🔔 <span data-t="navNotif"></span></button>
+                <button onclick="closeDrawer();installAppDirectly()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">📲 <span data-t="navInstall"></span></button>
+                <button onclick="closeDrawer();openHistory()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">📜 <span data-t="navHistory"></span></button>
+                <button onclick="go('dict');closeDrawer()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">✨ <span data-t="navDict"></span></button>
+                <button onclick="closeDrawer();openKey()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">🔑 <span data-t="navKey"></span></button>
+                <button onclick="closeDrawer();openPay()" class="w-full flex justify-between text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60"><span>🪙 <span data-t="credTitle"></span></span><b class="credBal text-[#F5D26B]">–</b></button>
+                <button onclick="closeDrawer();openGuide()" class="w-full text-start px-3.5 py-3 rounded-xl hover:bg-teal-900/60">📘 <span data-t="navGuide"></span></button>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-teal-800 space-y-2.5">
+            <select onchange="setLang(this.value)" class="lang-sel w-full px-3 py-2.5 rounded-xl bg-amber-300 text-teal-950 text-sm font-bold"><option value="ha">Hausa</option><option value="en">English</option><option value="ar">العربية</option></select>
+            <button onclick="closeDrawer();logoutUser()" class="w-full py-2 rounded-xl bg-rose-900/60 text-rose-100 text-xs font-bold" data-t="logout"></button>
+        </div>
+    </aside>
+
+    <!-- House detail modal -->
+
+    <div id="house-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 modal-blur" onclick="if(event.target===this)closeHouse()">
+        <div class="bg-teal-card rounded-2xl p-5 w-full max-w-sm border border-teal-600/60 space-y-3">
+            <div class="flex items-start justify-between">
+                <div><span id="hm-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-800/70 text-teal-200 mb-1"></span><h3 id="hm-name" class="text-xl font-black text-white"></h3><p id="hm-ar" class="text-sm text-teal-300 arabic-font"></p></div>
+                <button onclick="closeHouse()" class="w-9 h-9 rounded-full bg-teal-900/80 text-teal-200">✕</button>
+            </div>
+            <div id="hm-dots" class="w-20 py-3 px-2 rounded-xl bg-teal-950 flex flex-col items-center gap-2"></div>
+            <p id="hm-formula" class="text-xs text-teal-100 leading-relaxed p-3 rounded-xl bg-teal-950/70"></p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto w-full px-4 pt-6 flex-grow flex flex-col gap-6">
+
+        <!-- Custom Notification Toast (In Place of Native Alert) -->
+        <div id="app-toast" class="hidden transition-all duration-300 p-4 rounded-xl border text-sm text-center font-medium shadow-xl"></div>
+
+        <!-- HOME (clock + chaughadiya) -->
+  <section id="v-home" class=" px-4 pt-4 pb-8 flex flex-col gap-3">
+    <div class="bg-[#0B132B]/85 text-white rounded-3xl p-4 text-center shadow-lg border border-slate-700">
+      <svg id="clk" viewBox="0 0 200 200" class="w-52 h-52 mx-auto">
+        <circle cx="100" cy="100" r="94" fill="#0F2E1E" stroke="#D4A017" stroke-width="4"/>
+        <g id="clkTicks"></g>
+        <line id="hH" x1="100" y1="100" x2="100" y2="58" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <line id="hM" x1="100" y1="100" x2="100" y2="36" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <line id="hS" x1="100" y1="112" x2="100" y2="28" stroke="#F5C542" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="5" fill="#F5C542"/>
+      </svg>
+      <div id="hTime" class="text-4xl font-black tabular-nums mt-1 ltr-lock"></div>
+      <div id="hDate" class="text-sm text-slate-200 mt-0.5"></div>
+      <div id="hHijri" class="text-xs text-amber-300 mt-0.5"></div>
+      <div id="hTz" class="text-[11px] text-slate-400 mt-1 ltr-lock"></div>
+    </div>
+    <button type="button" onclick="go('salat')" class="text-start bg-[#0B132B]/85 text-white rounded-3xl p-4 border border-slate-700 active:scale-[.99] transition">
+      <div class="flex items-center justify-between"><div><div data-t="sNext" class="text-[11px] text-amber-300 font-bold"></div><div id="hSalat" class="text-xl font-black"></div></div><div class="text-3xl">🕌</div></div>
+      <div id="hSalatT" class="text-xs text-slate-300 mt-1"></div>
+      <div data-t="homeSalat" class="text-[11px] text-emerald-300 mt-1.5 font-bold"></div>
+    </button>
+    <div class="bg-[#0B132B]/85 text-white rounded-3xl overflow-hidden border border-slate-700">
+      <div class="px-4 pt-3 pb-2"><h3 data-t="chTitle" class="font-extrabold text-amber-300"></h3></div>
+      <div class="grid grid-cols-2 text-center text-sm font-extrabold">
+        <button id="chTabD" onclick="setChTab('day')" data-t="chTabD" class="py-2.5"></button>
+        <button id="chTabN" onclick="setChTab('night')" data-t="chTabN" class="py-2.5"></button>
+      </div>
+      <div id="chList"></div>
+      <div id="chFoot" class="text-center text-[13px] font-bold text-slate-300 px-3 py-2.5 border-t border-white/10"></div>
+      <div class="grid grid-cols-4 text-center text-[11px] font-bold">
+        <div data-t="lgEx" class="py-2 bg-[#16a34a] text-white"></div><div data-t="lgGood" class="py-2 bg-[#3b82f6] text-white"></div><div data-t="lgNorm" class="py-2 bg-[#9ca3af] text-white"></div><div data-t="lgBad" class="py-2 bg-[#b91c1c] text-white"></div>
+      </div>
+      <div class="px-4 py-2 flex justify-between text-[11px] text-slate-300"><span id="chRise"></span><span id="chSet"></span></div>
+      <p id="chNote" class="text-[10px] text-slate-400 pb-3 text-center"></p>
+    </div>
+    <button onclick="openPay()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#0B132B]/85 border border-[#D4A017]/60 text-white shadow">
+      <span class="font-extrabold text-sm">🪙 <span data-t="credTitle"></span>: <span class="credBal text-[#F5D26B]">–</span></span>
+      <span class="px-3 py-1 rounded-lg bg-[#D4A017] text-[#0B132B] text-xs font-black" data-t="credBuy"></span>
+    </button>
+    <button onclick="go('cast')" data-t="homeEnter" class="w-full py-4 rounded-2xl bg-[#1F6B43] hover:bg-[#175434] text-white font-extrabold shadow-lg"></button>
+  </section>
+
+  <!-- DICTIONARY -->
+  <section id="v-dict" class="hidden p-4 space-y-3 bg-white/70 dark:bg-slate-950/70">
+    <div class="flex items-center justify-between"><h2 data-t="dictTitle" class="text-lg font-extrabold"></h2><button onclick="go('cast')" class="px-3 py-2 rounded-xl bg-[#1F6B43] text-white text-xs font-bold" data-t="back"></button></div>
+    <div id="dictGrid" class="grid grid-cols-2 gap-3 ltr-lock"></div>
+  </section>
+
+  <!-- SALAT -->
+  <section id="v-salat" class="hidden p-4 space-y-3 bg-white/70 dark:bg-slate-950/70">
+    <div class="flex items-center justify-between"><h2 data-t="sTitle" class="text-lg font-extrabold"></h2><button onclick="go('home')" class="px-3 py-2 rounded-xl bg-[#1F6B43] text-white text-xs font-bold" data-t="back"></button></div>
+    <div id="sNextBox" class="rounded-3xl p-4 text-center text-white bg-[#1F6B43] shadow-lg"></div>
+    <div id="sList" class="space-y-1.5"></div>
+    <div class="grid grid-cols-2 gap-2">
+      <select id="sMethod" onchange="setPrayOpts()" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="MWL">Muslim World League</option><option value="Egypt">Egyptian</option><option value="Karachi">Karachi</option><option value="ISNA">ISNA</option><option value="Makkah">Umm al-Qura</option></select>
+      <select id="sAsr" onchange="setPrayOpts()" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold"><option value="1" data-t="sAsrStd"></option><option value="2" data-t="sAsrHan"></option></select>
+    </div>
+    <button id="sRemindBtn" onclick="toggleRemind()" class="w-full py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold flex items-center justify-between px-4"><span>🔔 <span data-t="sRemind"></span></span><span id="sRemindTag" class="text-xs px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800"></span></button>
+    <div class="bg-[#0B132B]/85 text-white rounded-3xl p-4 text-center border border-slate-700">
+      <h3 data-t="sQibla" class="font-extrabold text-amber-300 mb-1"></h3>
+      <svg viewBox="0 0 200 200" class="w-52 h-52 mx-auto">
+        <polygon points="100,2 93,17 107,17" fill="#F5C542"/>
+        <g id="cmp">
+          <circle cx="100" cy="100" r="84" fill="#0F2E1E" stroke="#D4A017" stroke-width="3"/>
+          <g font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle"><text x="100" y="32">N</text><text x="171" y="105">E</text><text x="100" y="178">S</text><text x="29" y="105">W</text></g>
+          <g id="qArrow"><line x1="100" y1="100" x2="100" y2="58" stroke="#4ADE80" stroke-width="5" stroke-linecap="round"/><text x="100" y="56" text-anchor="middle" font-size="22">🕋</text></g>
+          <circle cx="100" cy="100" r="5" fill="#F5C542"/>
+        </g>
+      </svg>
+      <div id="qText" class="text-sm font-bold ltr-lock"></div>
+      <p data-t="sQiblaHint" class="text-[11px] text-slate-300 mt-1"></p>
+      <button onclick="startCompass()" data-t="sCompass" class="mt-2 px-4 py-2 rounded-xl bg-[#1F6B43] text-white text-xs font-bold"></button>
+    </div>
+    <p data-t="sNote" class="text-[11px] text-slate-500 dark:text-slate-400 text-center"></p>
+  </section>
+
+  <!-- FRIENDS LIST -->
+  <section id="v-fchats" class="hidden p-3 space-y-2.5 bg-white/70 dark:bg-slate-950/70">
+    <div class="flex items-center justify-between"><h2 data-t="fcTitle" class="text-lg font-extrabold"></h2><button onclick="go('cast')" class="px-3 py-2 rounded-xl bg-[#1F6B43] text-white text-xs font-bold" data-t="back"></button></div>
+    <input id="fSearch" oninput="renderChats()" data-ph="fcSearch" class="w-full px-4 py-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+    <div id="fList" class="space-y-1.5"></div>
+  </section>
+
+  <!-- FRIENDS CONVERSATION -->
+  <section id="v-fchat" class="hidden flex flex-col">
+    <div class="flex items-center gap-2 px-3 py-2.5 bg-[#1F6B43] text-white">
+      <button onclick="go('fchats')" class="w-9 h-9 rounded-full hover:bg-[#175434] text-lg">←</button>
+      <div id="fAv" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-black shrink-0 overflow-hidden"></div>
+      <div class="min-w-0"><div id="fName" class="font-extrabold text-sm truncate"></div><div id="fSub" class="text-[11px] text-green-100 truncate"></div></div>
+      <button id="fBlockBtn" onclick="blockUser(openPeer)" data-t="fcBlock" class="ms-auto px-2.5 py-1.5 rounded-lg bg-white/15 text-xs font-bold"></button>
+    </div>
+    <div id="fLog" class="flex-1 overflow-y-auto p-3 space-y-1.5 bg-white/60 dark:bg-slate-950/60" style="min-height:55vh"></div>
+    <div class="sticky bottom-0 p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2 items-center">
+      <input id="fIn" autocomplete="off" data-ph="fcPh" onkeydown="if(event.key==='Enter')sendFriend()" class="flex-1 px-4 py-2.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
+      <div id="recBar" class="hidden flex-1 flex items-center gap-2 px-3 py-2 rounded-full bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 text-sm font-bold"><span class="animate-pulse">⏺</span><span data-t="fcRecording"></span><span id="recTime" class="ltr-lock">0:00</span><button onclick="cancelRec()" class="ms-auto w-7 h-7 rounded-full bg-white/70 dark:bg-slate-800">✕</button></div>
+      <button id="micBtn" onclick="toggleRec()" class="w-11 h-11 rounded-full bg-slate-200 dark:bg-slate-800 font-bold shrink-0">🎤</button>
+      <button onclick="sendFriend()" class="w-11 h-11 rounded-full bg-[#1F6B43] text-white font-bold shrink-0">➤</button>
+    </div>
+  </section>
+
+  
+        <!-- Input & Ummahatu Section -->
+        <div id="page-input" class="bg-teal-card rounded-2xl p-6 shadow-xl border border-teal-800/60">
+            <h2 class="text-lg font-semibold text-teal-300 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square"></i> <span data-i18n="s18">1. Sunanka, Manufa / Tambayarka & Ummahatu (M1 - M4)</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-medium text-teal-200/80 mb-1"><span data-i18n="s19">Sunanka (Ko wanda ake bincikawa):</span></label>
+                    <input type="text" id="user-name" placeholder="Rubuta sunanka" data-i18n-ph="p0" value="" class="w-full bg-teal-950/80 border border-teal-700/60 rounded-xl p-3 text-sm text-teal-100 focus:outline-none focus:border-teal-400 transition placeholder-teal-800">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-teal-200/80 mb-1"><span data-i18n="s20">Tambaya ko Manufarka (Question):</span></label>
+                    <input type="text" id="user-question" placeholder="Misali: Dalilin da ya sa da zarar dare ya yi nake jin kasala da nauyin jiki wajen karatu?" data-i18n-ph="p1" class="w-full bg-teal-950/80 border border-teal-700/60 rounded-xl p-3 text-sm text-teal-100 focus:outline-none focus:border-teal-400 transition placeholder-teal-800">
+                </div>
+            </div>
+
+            <!-- Hanyoyin zuba -->
+            <div class="mb-4">
+                <div class="text-xs font-bold text-teal-300 mb-2" data-i18n="m_title">Zaɓi hanyar zuba:</div>
+                <div class="grid grid-cols-4 gap-2 text-xs" id="method-tabs">
+                    <button id="mt-tap" onclick="setMethod('tap')" class="py-2 rounded-lg border" data-i18n="m_tap">Taɓa digo</button>
+                    <button id="mt-balls" onclick="setMethod('balls')" class="py-2 rounded-lg border" data-i18n="m_balls">Kwallaye</button>
+                    <button id="mt-draw" onclick="setMethod('draw')" class="py-2 rounded-lg border" data-i18n="m_draw">Zane</button>
+                    <button id="mt-rand" onclick="setMethod('rand')" class="py-2 rounded-lg border" data-i18n="m_rand">Bazuwa</button>
+                </div>
+                <div id="panel-balls" class="hidden mt-3 space-y-2">
+                    <p class="text-[11px] text-teal-300/80" data-i18n="balls_hint"></p>
+                    <div id="balls-grid" class="space-y-2" dir="ltr"></div>
+                    <div class="flex justify-between items-center text-[11px] text-teal-300/80">
+                        <span><span data-i18n="revealed">An bayyana</span>: <b id="balls-count" class="text-amber-300">0</b>/16</span>
+                        <button onclick="resetBalls()" class="px-3 py-1 rounded border border-teal-600/60 text-teal-200" data-i18n="reset">Sake farawa</button>
+                    </div>
+                </div>
+                <div id="panel-draw" class="hidden mt-3 space-y-2">
+                    <p class="text-[11px] text-teal-300/80" data-i18n="draw_hint"></p>
+                    <div id="draw-grid" class="space-y-1.5" dir="ltr"></div>
+                    <div class="text-end"><button onclick="resetDraw()" class="px-3 py-1 rounded border border-teal-600/60 text-teal-200 text-[11px]" data-i18n="reset">Sake farawa</button></div>
+                </div>
+            </div>
+
+            <!-- Manual Input of 4 Mothers (M1, M2, M3, M4) -->
+            <p class="text-xs text-teal-300/80 mb-3 font-semibold"><span data-i18n="s21">Latsa kowane layi don sauya tsakanin Digo 1 (●) ko Digo 2 (● ●):</span></p>
+            
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-6 text-center" dir="rtl">
+                <!-- M1 (First Mother - Right) -->
+                <div class="flex flex-col justify-start gap-2 items-center bg-teal-950/60 p-3 rounded-xl border border-teal-800/50" dir="ltr">
+                    <div class="w-full h-9 flex flex-col justify-center text-center leading-tight"><div class="text-sm font-bold text-teal-300"><span data-i18n="s22">M1</span></div><div class="text-[10px] text-teal-400/80 whitespace-nowrap"><span data-i18n="s26">Uwa ta 1</span></div></div>
+                    <div id="m1-inputs" class="flex flex-col gap-1.5 w-full"></div>
+                </div>
+                <!-- M2 -->
+                <div class="flex flex-col justify-start gap-2 items-center bg-teal-950/60 p-3 rounded-xl border border-teal-800/50" dir="ltr">
+                    <div class="w-full h-9 flex flex-col justify-center text-center leading-tight"><div class="text-sm font-bold text-teal-300"><span data-i18n="s23">M2</span></div><div class="text-[10px] text-teal-400/80 whitespace-nowrap"><span data-i18n="s27">Uwa ta 2</span></div></div>
+                    <div id="m2-inputs" class="flex flex-col gap-1.5 w-full"></div>
+                </div>
+                <!-- M3 -->
+                <div class="flex flex-col justify-start gap-2 items-center bg-teal-950/60 p-3 rounded-xl border border-teal-800/50" dir="ltr">
+                    <div class="w-full h-9 flex flex-col justify-center text-center leading-tight"><div class="text-sm font-bold text-teal-300"><span data-i18n="s24">M3</span></div><div class="text-[10px] text-teal-400/80 whitespace-nowrap"><span data-i18n="s28">Uwa ta 3</span></div></div>
+                    <div id="m3-inputs" class="flex flex-col gap-1.5 w-full"></div>
+                </div>
+                <!-- M4 (Fourth Mother - Left) -->
+                <div class="flex flex-col justify-start gap-2 items-center bg-teal-950/60 p-3 rounded-xl border border-teal-800/50" dir="ltr">
+                    <div class="w-full h-9 flex flex-col justify-center text-center leading-tight"><div class="text-sm font-bold text-teal-300"><span data-i18n="s25">M4</span></div><div class="text-[10px] text-teal-400/80 whitespace-nowrap"><span data-i18n="s29">Uwa ta 4</span></div></div>
+                    <div id="m4-inputs" class="flex flex-col gap-1.5 w-full"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 justify-center">
+                <button onclick="calculateGeomancy()" class="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-teal-950 font-extrabold text-sm rounded-xl shadow-xl transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="s30">ZUBA RAMLI (kiredit 3)</span>
+                </button>
+                <button onclick="randomizeMothers()" class="px-4 py-3 bg-teal-900/80 hover:bg-teal-800 text-teal-200 rounded-xl border border-teal-700/60 text-sm transition">
+                    <i class="fa-solid fa-dice mr-1"></i> <span data-i18n="s31">Bazuwa (Random Ummahatu)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Full Geomancy Chart Spread Output -->
+        <div id="spread-section" class="hidden bg-teal-card rounded-2xl p-6 border border-teal-600/50 shadow-2xl">
+            
+            <button onclick="showPage('input')" class="mb-3 px-3 py-2 text-xs font-bold rounded-lg bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 text-teal-200"><span data-i18n="back_input">← Komawa shafin uwaye</span></button>
+            <div class="text-center border-b border-teal-800/60 pb-4 mb-6">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-teal-400 mb-1"><span data-i18n="s32">Your Geomancy Spread</span></h3>
+                <p id="display-question" class="text-lg font-bold text-white mb-1">"..."</p>
+                <p id="display-date" class="text-xs text-teal-300/60"></p>
+            </div>
+
+            <!-- Chart layout: every group in its own section, stacked -->
+            <div class="space-y-4 max-w-2xl mx-auto my-6">
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-teal-400 font-bold mb-2"><span data-i18n="sec_m">Uwaye (Ummahatu) - Gidaje 1 zuwa 4</span></div>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" dir="rtl" id="row-mothers"></div>
+                </div>
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-teal-400 font-bold mb-2"><span data-i18n="sec_d">'Ya'ya (Banatu) - Gidaje 5 zuwa 8</span></div>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" dir="rtl" id="row-daughters"></div>
+                </div>
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-teal-400 font-bold mb-2"><span data-i18n="s34">Houses 9 - 12 (Nawafi'u)</span></div>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" dir="rtl" id="row-houses-9-12"></div>
+                </div>
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-teal-400 font-bold mb-2"><span data-i18n="s35">Shaidu (Witnesses 13 & 14)</span></div>
+                    <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto text-center" dir="rtl" id="row-witnesses"></div>
+                </div>
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-amber-400 font-bold mb-2"><span data-i18n="s36">Alƙali / Judge (House 15)</span></div>
+                    <div class="max-w-[120px] mx-auto text-center" id="row-judge"></div>
+                </div>
+                <div class="bg-teal-950/50 border border-teal-700/50 rounded-2xl p-3 sm:p-4">
+                    <div class="text-center text-xs text-cyan-400 font-bold mb-2"><span data-i18n="s37">Mizan / Sultan (House 16)</span></div>
+                    <div class="max-w-[120px] mx-auto text-center" id="row-reconciler"></div>
+                </div>
+            </div>
+
+            <!-- Total Points Summary -->
+            <div class="flex justify-between items-center bg-teal-950/90 border border-teal-700/60 rounded-xl p-4 max-w-md mx-auto my-6">
+                <span class="text-sm font-bold text-teal-200"><span data-i18n="s38">Total Points (Adadin Digo):</span></span>
+                <span id="total-points-val" class="text-xl font-extrabold text-teal-400">0</span>
+            </div>
+
+            <p class="text-center text-xs text-teal-300/70 -mt-3 mb-3" data-i18n="tap_house">Taɓa kowane gida don ganin yadda aka lissafa shi</p>
+            <div class="flex gap-2 justify-center mb-6">
+                <button onclick="copyChartSummary()" class="px-3 py-2 text-xs font-bold rounded-lg bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 text-teal-200">📋 <span data-i18n="btn_copychart">Kwafi zane</span></button>
+                <button onclick="shareChartImage()" class="px-3 py-2 text-xs font-bold rounded-lg bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 text-teal-200">🖼 <span data-i18n="btn_img">Hoton zane</span></button>
+            </div>
+
+            <!-- AI Generative Button Banner -->
+            <div class="bg-gradient-to-r from-purple-900/60 via-teal-900/80 to-indigo-900/60 border border-purple-500/50 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-600/30 border border-purple-400 flex items-center justify-center text-purple-300 text-lg">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-purple-200"><span data-i18n="s39">Gemini AI Malamin Zaure</span></h4>
+                        <p class="text-xs text-teal-200/80"><span data-i18n="s40">Yi amfani da Gemini AI domin zurfafa fassarar gidaje 16, Tahlili, da Waraka take.</span></p>
+                    </div>
+                </div>
+                <button id="btn-gemini-interpret" onclick="generateGeminiInterpretation()" class="w-full sm:w-auto px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-brain"></i> <span data-i18n="s41">Nemawa Daga Gemini AI</span>
+                </button>
+            </div>
+
+            <!-- Loading Indicator for Gemini -->
+            <div id="gemini-loading" class="hidden bg-teal-950/90 border border-purple-500/40 rounded-xl p-6 text-center space-y-3 mb-6">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-purple-500 border-t-transparent"></div>
+                <p class="text-sm font-semibold text-purple-300"><span data-i18n="s42">Gemini AI yana fassara zubin Ramli da fitar da magunguna da addu'a...</span></p>
+                <p class="text-xs text-teal-300/70">Muna amfani da `gemini-3-flash-preview` don zurfafa amsa a cikin Hausa...</p>
+            </div>
+
+                    </div>
+
+        <!-- Interpretation page (separate) -->
+        <div id="page-reading" class="hidden bg-teal-card rounded-2xl p-6 border border-purple-500/40 shadow-2xl">
+            <button onclick="showPage('spread')" class="mb-4 px-3 py-2 text-xs font-bold rounded-lg bg-teal-900/80 hover:bg-teal-800 border border-teal-600/60 text-teal-200"><span data-i18n="back_spread">← Komawa shafin ƙasa</span></button>
+            <!-- Detailed Reading & Interpretation - Malamin Zaure Style -->
+            <div id="reading-section" class="hidden space-y-4 border-t border-teal-800/60 pt-6">
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                    <h4 class="text-md font-bold text-teal-300 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-amber-400"></i> <span data-i18n="s43">FASSARAR ZAUREN BINCIKE NA ILIMIN RAMLI</span>
+                    </h4>
+                    <span id="ai-badge" class="text-xs px-3 py-1 bg-teal-800/60 border border-teal-500/40 text-teal-300 rounded-full font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-user-ninja text-amber-400"></i> Malamin Zaure
+                    </span>
+                </div>
+
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="copyResult()" class="bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-copy"></i> <span data-i18n="copy_btn">Kwafi sakamako</span></button>
+                    <button onclick="shareResult()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="share_btn">Tura ta WhatsApp</span></button>
+                </div>
+                <div id="ai-markdown" class="bg-teal-950/80 p-6 rounded-xl border border-teal-800/80 text-teal-100 leading-relaxed text-sm"></div>
+                <div id="legacy-reading" class="hidden">
+                    
+                    <!-- Greeting & Intro -->
+                    <div class="border-b border-teal-800/60 pb-4">
+                        <p class="arabic-font text-lg text-teal-300 mb-2">Bismillahi, Rahmani, Rahim.</p>
+                        <p class="text-sm">Daga Zauren Bincike na Ilimin Ramli, tare da <strong id="malam-title" class="text-teal-300">Malamin Zaure</strong>.</p>
+                        <p id="malamin-intro-text" class="text-sm mt-2 text-teal-200/90"></p>
+                    </div>
+
+                    <!-- 16 Houses Breakdown -->
+                    <div>
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i> FASSARAR GIDAJE 16 AKAN BUKATARKA:
+                        </h5>
+                        <div id="houses-breakdown-list" class="space-y-3 text-xs sm:text-sm">
+                            <!-- 16 houses injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- TAHLILI (Shawarar Kwararre) -->
+                    <div class="bg-teal-900/40 border border-teal-700/50 p-4 rounded-xl space-y-2">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-teal-300 flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-amber-400"></i> TAHLILI (SHAWARAR KWARARRE)
+                        </h5>
+                        <p id="tahlili-text" class="text-sm text-teal-100 leading-relaxed"></p>
+                    </div>
+
+                    <!-- WARAKA DA MAGANI (REMEDIES) -->
+                    <div class="bg-teal-900/60 border border-amber-500/40 p-5 rounded-xl space-y-4">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                            <i class="fa-solid fa-hands-praying text-amber-400"></i> WARAKA DA MAGANI (REMEDIES)
+                        </h5>
+                        
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div>
+                                <strong class="text-teal-300 block mb-1">1. ADDU'A DA ZIKIRI (Kafin Fara Aiki/Karatu)</strong>
+                                <ul id="remedy-addua" class="list-disc list-inside space-y-1 text-teal-200/90 pl-1"></ul>
+                            </div>
+
+                            <div class="border-t border-teal-800/60 pt-3">
+                                <strong class="text-teal-300 block mb-1">2. RUBUTU (Domin Wanke Nauyin Jiki da Kaifin Basira)</strong>
+                                <ul id="remedy-rubutu" class="list-disc list-inside space-y-1 text-teal-200/90 pl-1"></ul>
+                            </div>
+
+                            <div class="border-t border-teal-800/60 pt-3">
+                                <strong class="text-teal-300 block mb-1">3. HAYAKI DA TSARKAKE DAKI (Fumigation)</strong>
+                                <ul id="remedy-hayaki" class="list-disc list-inside space-y-1 text-teal-200/90 pl-1"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-teal-600/80 py-6 border-t border-teal-900/60 mt-10">
+        <p><span data-i18n="s44">© 2026 Manhajar Ramli. Kiredit 3 ake cirewa ga kowace tambaya. Fassarar AI jagora ce, ba fatawa ba ce, kuma ba ta tabbatar da abin da zai faru nan gaba.</span></p>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // PWA Installation Deferred Prompt Holder
+        let deferredPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        function installAppDirectly() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showNotification("Munasaba! An fara shigar da Manhajar Ramli a wayarka.", false);
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                showNotification(t('pwa_help'), false);
+            }
+        }
+
+        // Database of 16 Figures with Hausa Geomancy Traditional Names
+        // Sunayen taurari da alamominsu: daga littafin «الفلك المشحون في علم الرمل المصون» (layi na sama = na farko)
+        const figuresDB = {
+            "1121": { name: "Kausaj", arabic: "كوسج", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "1222": { name: "Dahik", arabic: "ضاحك", title: "Dariya & Sa'a", nature: "Dariya, sa'a mai kyau, farin ciki da samun albarka." },
+            "2111": { name: "Rāyat Farah", arabic: "راية فرح", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "2212": { name: "Bayad", arabic: "بياض", title: "Farin Ciki & Tsarki", nature: "Farin ciki, tsarki, aminci, da samun kwanciyar hankali." },
+            "1111": { name: "Ɗariƙ", arabic: "طريق", title: "Hanya & Sauƙi", nature: "Buɗewar hanya cikin sauri, sauƙaƙewar al'amari da tafiya." },
+            "1212": { name: "Ƙabd Khārij", arabic: "قبض خارج", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "2122": { name: "Humra", arabic: "حمرة", title: "Ja / Zafi", nature: "Zafi, fada ko gaggawa. Ana buƙatar natsuwa wajen yanke shawara." },
+            "2221": { name: "Inkis", arabic: "إنكيس", title: "Nauyi & Cikas", nature: "Duhu, nauyi, jinkiri ko cikas na ruhi/jiki da ke buƙatar gyara." },
+            "1122": { name: "Nasr Khārij", arabic: "نصر خارج", title: "Nasarar Waje", nature: "Nasarar waje, sakamako daga nesa, fita daga ƙuntatawa." },
+            "1221": { name: "Shaƙƙaf", arabic: "الشقاف", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "2112": { name: "Ijtimā'", arabic: "اجتماع", title: "Tarayyayar Tunani", nature: "Haɗuwa, rubutawa, yarjejeniya da gano dabarun aiki." },
+            "2211": { name: "Nasr Dākhil", arabic: "نصر داخل", title: "Nasarar Ciki", nature: "Nasarar ciki, samun alheri a kusa, dukiya da shigar alheri." },
+            "1112": { name: "Rāyat al-Huzn", arabic: "راية الحزن", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "1211": { name: "Naƙiyyul Khadd", arabic: "نقي الخد", title: "—", nature: "Ma'anar wannan tauraro ba a rubuta ta a nan ba tukuna. Yi amfani da fassarar AI (Gemini) don cikakken bayani." },
+            "2121": { name: "Ƙabd Dākhil", arabic: "قبض داخل", title: "Karɓar Dukiya", nature: "Karɓar dukiya ko riba a hannu, samun abin da ake nema." },
+            "2222": { name: "Jamā'a", arabic: "جماعة", title: "Haɗuwar Mutane", nature: "Haɗuwar al'umma, tarayya, farin ciki tare da dangi ko abokai." }
+        };
+
+        const houseTitles = [
+            "Gida 1 - Gidan Kai da Halin da Kake Ciki",
+            "Gida 2 - Gidan Ƙarfi, Kuzari da Riba",
+            "Gida 3 - Gidan Karatu, 'Yan Uwa da Ziyara",
+            "Gida 4 - Gidan Muhalli, Uba da Ƙarshen Al'amari",
+            "Gida 5 - Gidan 'Ya'ya, Sha'awa da Rabe-raben Hankali",
+            "Gida 6 - Gidan Cututtuka, Asiri, Ruhi da Cikas",
+            "Gida 7 - Gidan Aure, Fuskantar Juna da Abokan Zama",
+            "Gida 8 - Gidan Tsoro, Mutuwa da Gushewar Ƙarfi",
+            "Gida 9 - Gidan Tafiya, Ilimi mai Zurfi da Addini",
+            "Gida 10 - Gidan Aiki, Mukami da Himma",
+            "Gida 11 - Gidan Fata, Burika da Abokan Taimako",
+            "Gida 12 - Gidan Ɓoyayyen Makiyi da Ɗaurin Kai",
+            "Gida 13 - Gidan Wurare, Shimfiɗa da Yanayin Zama",
+            "Gida 14 - Gidan Fitar Al'amari da Sakamako",
+            "Gida 15 - Mizanin Ƙasa (Alƙali / Judge)",
+            "Gida 16 - Mizan / Sultan (Hukuncin Ƙarshe)"
+        ];
+
+        // State for 4 Mothers (M1, M2, M3, M4)
+        let mothers = {
+            m1: [1, 1, 2, 2],
+            m2: [1, 2, 1, 2],
+            m3: [1, 2, 2, 1],
+            m4: [1, 1, 2, 1]
+        };
+
+        let currentSpread = null;
+        let loggedInUser = null;
+
+        // ====== Harsuna uku: Hausa / English / العربية ======
+        const T = {"s0": {"ha": "Shiga", "en": "Sign in", "ar": "دخول"}, "s1": {"ha": "Ilimin Ramli da fassarar AI", "en": "Raml (geomancy) with AI interpretation", "ar": "علم الرمل مع التفسير بالذكاء الاصطناعي"}, "s2": {"ha": "Suna", "en": "Name", "ar": "الاسم"}, "s3": {"ha": "Imel", "en": "Email", "ar": "البريد الإلكتروني"}, "s4": {"ha": "Kalmar sirri (aƙalla haruffa 6)", "en": "Password (at least 6 characters)", "ar": "كلمة المرور (6 أحرف على الأقل)"}, "s5": {"ha": "Ba ka da asusu? Yi rajista", "en": "No account? Sign up", "ar": "ليس لديك حساب؟ أنشئ حسابًا"}, "s6": {"ha": "Sayi kiredit", "en": "Buy credits", "ar": "شراء أرصدة"}, "s7": {"ha": "Kiredit", "en": "Credits", "ar": "يُخصم"}, "s8": {"ha": "ake cirewa ga kowace tambaya. Kana da:", "en": "are deducted for each question. You have:", "ar": "أرصدة عن كل سؤال. لديك:"}, "s9": {"ha": "kiredit.", "en": "credits.", "ar": "رصيدًا."}, "s10": {"ha": "Kiredit ba ya ƙarewa a lokaci, kuma abin da ya rage yana nan idan ka sake sayen. Sayen yana wucewa ta Paystack.", "en": "Credits never expire, and any balance stays when you buy again. Payments go through Paystack.", "ar": "لا تنتهي صلاحية الأرصدة، ويبقى ما تبقى منها عند الشراء مجددًا. يتم الدفع عبر Paystack."}, "s11": {"ha": "Zauren Bincike na Ilimin Ramli", "en": "Raml Research Hall", "ar": "مجلس بحث علم الرمل"}, "s12": {"ha": "Malamin Zaure - Premium Geomancy Platform", "en": "Premium Geomancy Platform", "ar": "منصة الرمل المتميّزة"}, "s13": {"ha": "INSTALL APP (APK / PWA)", "en": "INSTALL APP", "ar": "تثبيت التطبيق"}, "s14": {"ha": "Kiredit:", "en": "Credits:", "ar": "الرصيد:"}, "s15": {"ha": "Gemini API Key naka (kyauta) don fassarar AI:", "en": "Your Gemini API key (free) for AI interpretation:", "ar": "مفتاح Gemini API الخاص بك (مجاني) للتفسير بالذكاء الاصطناعي:"}, "s16": {"ha": "Ɗauko key a Google AI Studio", "en": "Get a key in Google AI Studio", "ar": "احصل على المفتاح من Google AI Studio"}, "s17": {"ha": "Key ɗin yana a wayarka kawai, ba ma adana shi a wani wuri. Zuba Ramli da bayanin gidaje 16 suna aiki ba tare da shi ba; key ɗin don fassarar AI ne kawai.", "en": "The key stays only on your phone; we do not store it anywhere. Casting Raml works without it; the key is only for the AI interpretation.", "ar": "يبقى المفتاح على هاتفك فقط ولا نخزّنه في أي مكان. ضرب الرمل يعمل بدونه؛ المفتاح للتفسير بالذكاء الاصطناعي فقط."}, "s18": {"ha": "1. Sunanka, Manufa / Tambayarka & Ummahatu (M1 - M4)", "en": "1. Your name, question & the Mothers (M1 - M4)", "ar": "1. اسمك وسؤالك والأمهات (م1 - م4)"}, "s19": {"ha": "Sunanka (Ko wanda ake bincikawa):", "en": "Your name (or the person being consulted):", "ar": "اسمك (أو اسم المستفسَر عنه):"}, "s20": {"ha": "Tambaya ko Manufarka (Question):", "en": "Your question or purpose:", "ar": "سؤالك أو غايتك:"}, "s21": {"ha": "Latsa kowane layi don sauya tsakanin Digo 1 (●) ko Digo 2 (● ●):", "en": "Tap each line to switch between 1 dot (●) and 2 dots (● ●):", "ar": "اضغط على كل سطر للتبديل بين نقطة واحدة (●) ونقطتين (● ●):"}, "s22": {"ha": "M1", "en": "M1", "ar": "م1"}, "s23": {"ha": "M2", "en": "M2", "ar": "م2"}, "s24": {"ha": "M3", "en": "M3", "ar": "م3"}, "s25": {"ha": "M4", "en": "M4", "ar": "م4"}, "s26": {"ha": "Uwa ta 1", "en": "Mother 1", "ar": "الأم 1"}, "s27": {"ha": "Uwa ta 2", "en": "Mother 2", "ar": "الأم 2"}, "s28": {"ha": "Uwa ta 3", "en": "Mother 3", "ar": "الأم 3"}, "s29": {"ha": "Uwa ta 4", "en": "Mother 4", "ar": "الأم 4"}, "s30": {"ha": "ZUBA RAMLI (kiredit 3)", "en": "CAST RAML (3 credits)", "ar": "اضرب الرمل (3 أرصدة)"}, "s31": {"ha": "Bazuwa (Random Ummahatu)", "en": "Random Mothers", "ar": "أمهات عشوائية"}, "s32": {"ha": "Your Geomancy Spread", "en": "Your Geomancy Spread", "ar": "طالعك في علم الرمل"}, "s33": {"ha": "Houses 1 - 8 (Ummahatu & Banatu)", "en": "Houses 1 - 8 (Mothers & Daughters)", "ar": "البيوت 1 - 8 (الأمهات والبنات)"}, "s34": {"ha": "Houses 9 - 12 (Nawafi'u)", "en": "Houses 9 - 12 (Nieces)", "ar": "البيوت 9 - 12 (الحفيدات)"}, "s35": {"ha": "Shaidun Dama da Hagu (Witnesses 13 & 14)", "en": "Right & Left Witnesses (13 & 14)", "ar": "الشاهدان الأيمن والأيسر (13 و14)"}, "s36": {"ha": "Alƙali / Judge (House 15)", "en": "Judge (House 15)", "ar": "القاضي (البيت 15)"}, "s37": {"ha": "Mizan / Sultan (House 16)", "en": "Mizan / Reconciler (House 16)", "ar": "الميزان / المصلح (البيت 16)"}, "s38": {"ha": "Total Points (Adadin Digo):", "en": "Total points (number of dots):", "ar": "مجموع النقاط (عدد النقاط):"}, "s39": {"ha": "Gemini AI Malamin Zaure", "en": "Gemini AI Interpreter", "ar": "مفسّر Gemini AI"}, "s40": {"ha": "Yi amfani da Gemini AI domin zurfafa fassarar gidaje 16, Tahlili, da Waraka take.", "en": "Use Gemini AI to deepen the reading of the 16 houses, the analysis and the remedies.", "ar": "استخدم Gemini AI لتعميق تفسير البيوت الستة عشر والتحليل والعلاج."}, "s41": {"ha": "Nemawa Daga Gemini AI", "en": "Interpret with Gemini AI", "ar": "اطلب التفسير من Gemini AI"}, "s42": {"ha": "Gemini AI yana fassara zubin Ramli da fitar da magunguna da addu'a...", "en": "Gemini AI is interpreting the cast and preparing remedies and supplications...", "ar": "يقوم Gemini AI بتفسير الرمل وإعداد العلاج والأدعية..."}, "s43": {"ha": "FASSARAR ZAUREN BINCIKE NA ILIMIN RAMLI", "en": "RAML INTERPRETATION", "ar": "تفسير علم الرمل"}, "s44": {"ha": "© 2026 Manhajar Ramli. Kiredit 3 ake cirewa ga kowace tambaya. Fassarar AI jagora ce, ba fatawa ba ce, kuma ba ta tabbatar da abin da zai faru nan gaba.", "en": "© 2026 Manhajar Ramli. 3 credits are deducted per question. AI interpretation is guidance, not a religious ruling, and does not guarantee what will happen.", "ar": "© 2026 منهاج الرمل. يُخصم 3 أرصدة عن كل سؤال. التفسير بالذكاء الاصطناعي إرشاد وليس فتوى ولا يضمن ما سيحدث مستقبلاً."}, "s45": {"ha": "Kiredit 20 · tambayoyi 6", "en": "20 credits · 6 questions", "ar": "20 رصيدًا · 6 أسئلة"}, "s46": {"ha": "Kiredit 40 · tambayoyi 13", "en": "40 credits · 13 questions", "ar": "40 رصيدًا · 13 أسئلة"}, "s47": {"ha": "Kiredit 80 · tambayoyi 26", "en": "80 credits · 26 questions", "ar": "80 رصيدًا · 26 أسئلة"}, "s48": {"ha": "Kiredit 200 · tambayoyi 66", "en": "200 credits · 66 questions", "ar": "200 رصيدًا · 66 أسئلة"}, "s49": {"ha": "Kiredit 400 · tambayoyi 133", "en": "400 credits · 133 questions", "ar": "400 رصيدًا · 133 أسئلة"}, "p0": {"ha": "Rubuta sunanka", "en": "Enter your name", "ar": "اكتب اسمك"}, "p1": {"ha": "Misali: Dalilin da ya sa da zarar dare ya yi nake jin kasala da nauyin jiki wajen karatu?", "en": "Example: Why do I feel sluggish and heavy at night when studying?", "ar": "مثال: لماذا أشعر بالكسل وثقل الجسم ليلاً عند الدراسة؟"}, "login": {"ha": "Shiga", "en": "Sign in", "ar": "دخول"}, "register": {"ha": "Yi rajista", "en": "Sign up", "ar": "إنشاء حساب"}, "switch_to_reg": {"ha": "Ba ka da asusu? Yi rajista", "en": "No account? Sign up", "ar": "ليس لديك حساب؟ أنشئ حسابًا"}, "switch_to_login": {"ha": "Kana da asusu? Shiga", "en": "Have an account? Sign in", "ar": "لديك حساب؟ سجّل الدخول"}, "a_conn": {"ha": "Ba a iya haɗawa da uwar garke ba. Duba intanet.", "en": "Could not reach the server. Check your internet.", "ar": "تعذّر الاتصال بالخادم. تحقق من الإنترنت."}, "a_fill": {"ha": "Cika imel da kalmar sirri.", "en": "Fill in your email and password.", "ar": "املأ البريد الإلكتروني وكلمة المرور."}, "a_pw6": {"ha": "Kalmar sirri ta zama aƙalla haruffa 6.", "en": "The password must be at least 6 characters.", "ar": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل."}, "a_confirm": {"ha": "Duba imel ɗinka don tabbatar da asusu, sannan ka shiga.", "en": "Check your email to confirm your account, then sign in.", "ar": "تحقق من بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول."}, "n_welcome": {"ha": "Barka da zuwa! An ba ka kiredit 12 kyauta (tambayoyi 4).", "en": "Welcome! You received 12 free credits (4 questions).", "ar": "مرحبًا بك! حصلت على 12 رصيدًا مجانًا (4 أسئلة)."}, "n_payok": {"ha": "An tabbatar da biyan kuɗi. An ƙara maka kiredit.", "en": "Payment confirmed. Credits were added.", "ar": "تم تأكيد الدفع وإضافة الأرصدة."}, "n_payfail": {"ha": "Ba a tabbatar da biyan ba: ", "en": "Payment not confirmed: ", "ar": "لم يتم تأكيد الدفع: "}, "n_low": {"ha": "Kiredit ɗinka bai isa ba (ana buƙatar {n}). Sayi kiredit don ci gaba.", "en": "Not enough credits ({n} needed). Buy credits to continue.", "ar": "رصيدك غير كافٍ (يلزم {n}). اشترِ أرصدة للمتابعة."}, "n_err": {"ha": "Kuskure: ", "en": "Error: ", "ar": "خطأ: "}, "n_low2": {"ha": "Kiredit ɗinka bai isa ba. Sayi kiredit don ci gaba.", "en": "Not enough credits. Buy credits to continue.", "ar": "رصيدك غير كافٍ. اشترِ أرصدة للمتابعة."}, "n_spent": {"ha": "An cire kiredit {n}. Ya rage maka: {m}.", "en": "{n} credits deducted. You have {m} left.", "ar": "تم خصم {n} أرصدة. المتبقي لديك: {m}."}, "n_nokey": {"ha": "Kana buƙatar Gemini API Key naka (kyauta). Ka ɗauko shi daga maɓallin shuɗi da ke sama, sannan ka liƙa a akwatin.", "en": "You need your own Gemini API key (free). Get it with the blue button above, then paste it in the box.", "ar": "تحتاج إلى مفتاح Gemini API الخاص بك (مجاني). احصل عليه بالزر الأزرق أعلاه ثم الصقه في الحقل."}, "n_aiok": {"ha": "An samu fassara daga Gemini AI!", "en": "Interpretation received from Gemini AI!", "ar": "تم الحصول على التفسير من Gemini AI!"}, "n_aifail": {"ha": "Ba a samu fassara ba. Tabbatar da Gemini API Key ɗinka daidai ne, ko ka jira ɗan lokaci ka sake gwadawa.", "en": "No interpretation received. Check that your Gemini API key is correct, or wait a moment and try again.", "ar": "لم يتم الحصول على تفسير. تأكد من صحة مفتاح Gemini API أو انتظر قليلاً ثم أعد المحاولة."}, "w_right": {"ha": "Shaidan Dama", "en": "Right Witness", "ar": "الشاهد الأيمن"}, "w_left": {"ha": "Shaidan Hagu", "en": "Left Witness", "ar": "الشاهد الأيسر"}, "judge": {"ha": "Alƙali", "en": "Judge", "ar": "القاضي"}, "mizan": {"ha": "Mizan/Sultan", "en": "Mizan/Reconciler", "ar": "الميزان/المصلح"}, "hist_title": {"ha": "Tarihin Bincike", "en": "Reading History", "ar": "سجل القراءات"}, "hist_btn": {"ha": "Tarihin bincike", "en": "Reading history", "ar": "سجل القراءات"}, "h_loading": {"ha": "Ana ɗauko...", "en": "Loading...", "ar": "جارٍ التحميل..."}, "h_empty": {"ha": "Babu wani bincike da aka adana tukuna.", "en": "No saved readings yet.", "ar": "لا توجد قراءات محفوظة بعد."}, "h_noq": {"ha": "(babu tambaya)", "en": "(no question)", "ar": "(بلا سؤال)"}, "h_del": {"ha": "A share wannan bincike?", "en": "Delete this reading?", "ar": "هل تريد حذف هذه القراءة؟"}, "copy_btn": {"ha": "Kwafi sakamako", "en": "Copy result", "ar": "نسخ النتيجة"}, "share_btn": {"ha": "Tura ta WhatsApp", "en": "Send via WhatsApp", "ar": "إرسال عبر WhatsApp"}, "copied": {"ha": "An kwafi sakamakon! Za ka iya liƙa shi ka tura wa wani.", "en": "Result copied! You can paste and send it to someone.", "ar": "تم نسخ النتيجة! يمكنك لصقها وإرسالها لأحد."}, "copy_fail": {"ha": "Ba a iya kwafa ba. Ka riƙe rubutun ka kwafa da hannu.", "en": "Could not copy. Long-press the text and copy it manually.", "ar": "تعذّر النسخ. اضغط مطولاً على النص وانسخه يدويًا."}, "pwa_ok": {"ha": "Munasaba! An fara shigar da Manhajar Ramli a wayarka.", "en": "Congratulations! Installing the Raml app on your phone.", "ar": "مبروك! جارٍ تثبيت تطبيق الرمل على هاتفك."}, "pwa_help": {"ha": "Zaka iya shigar da manhajar ta hanyar danna 'Add to Home Screen' a kan browser dinka!", "en": "You can install the app by tapping 'Add to Home Screen' in your browser!", "ar": "يمكنك تثبيت التطبيق بالضغط على 'Add to Home Screen' في المتصفح!"}, "shared_by": {"ha": "Manhajar Ramli", "en": "Manhajar Ramli", "ar": "منهاج الرمل"}, "key_title": {"ha": "Gemini API Key (kyauta)", "en": "Gemini API Key (free)", "ar": "مفتاح Gemini API (مجاني)"}, "key_save": {"ha": "Adana", "en": "Save", "ar": "حفظ"}, "key_btn": {"ha": "Saita Gemini API Key", "en": "Set Gemini API key", "ar": "إعداد مفتاح Gemini API"}, "key_needed": {"ha": "Kana buƙatar Gemini API Key naka (kyauta) don fassarar AI. Ka liƙa shi a nan.", "en": "You need your own (free) Gemini API key for AI interpretation. Paste it here.", "ar": "تحتاج إلى مفتاح Gemini API الخاص بك (مجاني) للتفسير بالذكاء الاصطناعي. الصقه هنا."}, "m_title": {"ha": "Zaɓi hanyar zuba:", "en": "Choose how to cast:", "ar": "اختر طريقة الضرب:"}, "m_tap": {"ha": "Taɓa digo", "en": "Tap dots", "ar": "لمس النقاط"}, "m_balls": {"ha": "Kwallaye", "en": "Balls", "ar": "الكرات"}, "m_draw": {"ha": "Zane", "en": "Draw", "ar": "الخط"}, "m_rand": {"ha": "Bazuwa", "en": "Random", "ar": "عشوائي"}, "balls_hint": {"ha": "Taɓa kowace ƙwallo don ta bayyana alamarta. Kowacce tana ɗauke da layi ɗaya na uwaye.", "en": "Tap each ball to reveal its mark. Each ball holds one line of the mothers.", "ar": "المس كل كرة لتكشف علامتها. كل كرة تحمل سطراً واحداً من الأمهات."}, "draw_hint": {"ha": "Latsa a kowane layi sau da yawa yadda ka ga dama, kamar zana alama a ƙasa. Alamomi marasa-biyu = Digo 1, na biyu = Digo 2.", "en": "Tap each strip as many times as you like, like marking the sand. Odd marks = 1 dot, even = 2 dots.", "ar": "المس كل شريط عدة مرات كما تشاء كأنك تخط على الرمل. العدد الفردي = نقطة، والزوجي = نقطتان."}, "reset": {"ha": "Sake farawa", "en": "Start over", "ar": "ابدأ من جديد"}, "revealed": {"ha": "An bayyana", "en": "Revealed", "ar": "ظهر"}, "m_done": {"ha": "An zuba uwaye ta bazuwa.", "en": "The mothers were cast randomly.", "ar": "تم ضرب الأمهات عشوائياً."}, "all_done": {"ha": "An cika dukkan layuka 16. Ka latsa ZUBA RAMLI.", "en": "All 16 lines are filled. Tap CAST RAML.", "ar": "اكتملت الأسطر الستة عشر. اضغط اضرب الرمل."}, "h_search": {"ha": "Nemi suna ko tambaya...", "en": "Search name or question...", "ar": "ابحث بالاسم أو السؤال..."}, "h_view_result": {"ha": "Duba Fassara", "en": "View reading", "ar": "عرض التفسير"}, "h_view_spread": {"ha": "Duba Kasar", "en": "View chart", "ar": "عرض الشكل"}, "h_delete": {"ha": "Goge", "en": "Delete", "ar": "حذف"}};
+        let LANG = (function () { try { return localStorage.getItem('lang') || 'ha'; } catch (e) { return 'ha'; } })();
+        const t = (k, v) => { let x = (T[k] && (T[k][LANG] || T[k].ha)) || k; if (v) Object.keys(v).forEach(n => { x = x.replace('{' + n + '}', v[n]); }); return x; };
+        const langName = () => ({ ha: 'HAUSA', en: 'ENGLISH', ar: 'ARABIC (العربية)' }[LANG]);
+        Object.assign(T, {
+            "sec_m": { "ha": "Uwaye (Ummahatu) - Gidaje 1 zuwa 4", "en": "Mothers - Houses 1 to 4", "ar": "الأمهات - البيوت 1 إلى 4" },
+            "sec_d": { "ha": "'Ya'ya (Banatu) - Gidaje 5 zuwa 8", "en": "Daughters - Houses 5 to 8", "ar": "البنات - البيوت 5 إلى 8" },
+            "back_input": { "ha": "← Komawa shafin uwaye", "en": "← Back to the mothers page", "ar": "← الرجوع إلى صفحة الأمهات" },
+            "back_spread": { "ha": "← Komawa shafin ƙasa", "en": "← Back to the chart", "ar": "← الرجوع إلى الشكل" }
+        });
+        const FIG_LAT = { "1121": "Kawsaj", "1222": "Dahik", "2111": "Rayat Farah", "2212": "Bayad", "1111": "Tariq", "1212": "Qabd Kharij", "2122": "Humra", "2221": "Inkis", "1122": "Nasr Kharij", "1221": "Shaqqaf", "2112": "Ijtima'", "2211": "Nasr Dakhil", "1112": "Rayat al-Huzn", "1211": "Naqi al-Khadd", "2121": "Qabd Dakhil", "2222": "Jama'a" };
+        function figLabel(info, key) {
+            if (LANG === 'ar') return [info.arabic, ''];
+            return [LANG === 'en' ? (FIG_LAT[key] || info.name) : info.name, info.arabic];
+        }
+        function applyI18n() {
+            document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+            document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
+            document.querySelectorAll('.lang-sel').forEach(e => { e.value = LANG; });
+            refreshAuthTexts();
+        }
+        function refreshAuthTexts() {
+            const reg = (typeof authMode !== 'undefined') && authMode === 'register';
+            const at = document.getElementById('auth-title'), asb = document.getElementById('auth-submit'), asw = document.getElementById('auth-switch');
+            if (at) at.innerText = t(reg ? 'register' : 'login');
+            if (asb) asb.innerText = t(reg ? 'register' : 'login');
+            if (asw) asw.innerText = t(reg ? 'switch_to_login' : 'switch_to_reg');
+        }
+        function setLang(l) {
+            LANG = l;
+            try { localStorage.setItem('lang', l); } catch (e) {}
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+            applyI18n();
+            if (typeof currentSpread !== 'undefined' && currentSpread) buildCards(currentSpread.all16);
+        }
+
+        // ====== Supabase & Paystack (iri ɗaya da manhajar da ke aiki) ======
+        const SUPABASE_URL = 'https://vpssdlkzymucwzvhudps.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwc3NkbGt6eW11Y3d6dmh1ZHBzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxNzU2MjgsImV4cCI6MjEwODc1MTYyOH0.dkPjMVMAvvBVpOk1OtNtsE1Xgh_n-RGpp0ZI2pi_W_8';
+        const FN_URL = SUPABASE_URL + '/functions/v1/Paystack';
+        let sb = null, credits = 0, authMode = 'login';
+        const COST = 3;
+        try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { console.error(e); }
+        const $ = id => document.getElementById(id);
+
+        function toggleAuthForms() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            const reg = authMode === 'register';
+            $('a-name-wrap').classList.toggle('hidden', !reg);
+            refreshAuthTexts();
+            $('auth-msg').innerText = '';
+        }
+
+        async function callFn(body) {
+            const { data: { session } } = await sb.auth.getSession();
+            const r = await fetch(FN_URL, { method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPABASE_ANON_KEY },
+                body: JSON.stringify(body) });
+            const j = await r.json();
+            if (!r.ok) throw new Error(j.error || 'Kuskure');
+            return j;
+        }
+
+        async function handleAuth() {
+            if (!sb) { $('auth-msg').innerText = t('a_conn'); return; }
+            const email = $('a-email').value.trim(), password = $('a-pass').value, name = $('a-name').value.trim();
+            $('auth-msg').innerText = '';
+            if (!email || !password) { $('auth-msg').innerText = t('a_fill'); return; }
+            if (authMode === 'register' && password.length < 6) { $('auth-msg').innerText = t('a_pw6'); return; }
+            const res = authMode === 'register'
+                ? await sb.auth.signUp({ email, password, options: { data: { name } } })
+                : await sb.auth.signInWithPassword({ email, password });
+            if (res.error) { $('auth-msg').innerText = res.error.message; return; }
+            if (authMode === 'register' && !res.data.session) { $('auth-msg').innerText = t('a_confirm'); return; }
+            const justRegistered = authMode === 'register';
+            await checkAccess();
+            if (justRegistered) showNotification(t('n_welcome'), false);
+        }
+
+        async function checkAccess() {
+            if (!sb) return;
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) {
+                loggedInUser = null; credits = 0; setCredits(0);
+                $('auth-modal').classList.remove('hidden'); $('pay-modal').classList.add('hidden');
+                $('user-profile-badge').classList.add('hidden'); isAdmin = false; $('adminBtn').classList.add('hidden');
+                return;
+            }
+            const u = session.user;
+            loggedInUser = { id: u.id, email: u.email, name: (u.user_metadata && u.user_metadata.name) || u.email.split('@')[0] };
+            $('auth-modal').classList.add('hidden');
+            $('user-profile-badge').classList.remove('hidden');
+            $('header-user-name').innerText = loggedInUser.name;
+            try { const r = await sb.rpc('is_admin'); isAdmin = r.data === true; } catch (e) { isAdmin = false; }
+            $('adminBtn').classList.toggle('hidden', !isAdmin);
+            const q = new URLSearchParams(location.search);
+            const ref = q.get('reference') || q.get('trxref');
+            if (ref) {
+                try { await callFn({ action: 'verify', reference: ref }); showNotification(t('n_payok'), false); }
+                catch (e) { showNotification(t('n_payfail') + e.message, true); }
+                history.replaceState({}, '', location.pathname);
+            }
+            await refreshCredits();
+        }
+
+        // ====== Sashen Admin (ana tabbatar da admin a uwar garke ta is_admin()) ======
+        let isAdmin = false;
+        const fmtN = n => '₦' + Number(n || 0).toLocaleString('en-NG');
+        function admErr(e) { $('adm-msg').innerText = e && e.message ? e.message : String(e); }
+        function openAdmin() { $('admin-modal').classList.remove('hidden'); adminTab('stats'); }
+        function closeAdmin() { $('admin-modal').classList.add('hidden'); }
+        function adminTab(name) {
+            ['stats', 'users', 'pays'].forEach(k => {
+                $('adm-' + k).classList.toggle('hidden', k !== name);
+                $('adm-tab-' + k).className = 'py-2 rounded-lg border ' + (k === name ? 'bg-amber-500 text-teal-950 border-amber-300 font-bold' : 'bg-teal-900/60 border-teal-700/60');
+            });
+            $('adm-msg').innerText = '';
+            if (name === 'stats') adminLoadStats();
+            if (name === 'users') adminLoadUsers();
+            if (name === 'pays') adminLoadPays();
+        }
+        async function adminLoadStats() {
+            const { data, error } = await sb.rpc('admin_k_stats');
+            if (error) return admErr(error);
+            const c = [['Masu rajista', data.users], ['Sababbi yau', data.today], ['Sayen kiredit (nasara)', data.purchases],
+                       ['Kuɗin da aka tara', fmtN(data.revenue_naira)], ['Kiredit da aka sayar', data.credits_sold],
+                       ['Kiredit a hannun masu amfani', data.credits_outstanding], ['Bincike da aka adana', data.readings]];
+            $('adm-stats').innerHTML = '<div class="grid grid-cols-2 gap-2">' + c.map(([l, v]) =>
+                `<div class="border border-teal-700/60 rounded-xl p-3 bg-teal-900/40"><div class="text-[11px] text-teal-300/80">${l}</div><div class="text-lg font-bold text-amber-300">${v}</div></div>`).join('') + '</div>';
+        }
+        async function adminLoadUsers() {
+            const { data, error } = await sb.rpc('admin_k_list_users', { p_search: $('adm-search').value.trim(), p_limit: 50, p_offset: 0 });
+            if (error) return admErr(error);
+            $('adm-users-list').innerHTML = (data || []).map(u => `
+                <div class="border border-teal-700/60 rounded-xl p-2 mb-2 bg-teal-900/30">
+                    <div class="font-semibold break-all">${escHtml(u.email)}</div>
+                    <div class="text-teal-300/80">Kiredit: <b class="text-amber-300">${u.credits}</b> · Bincike: ${u.readings} · ${new Date(u.created_at).toLocaleDateString('en-GB')}</div>
+                    <button onclick="adminAddCredits('${u.id}')" class="mt-2 w-full py-1.5 rounded-lg bg-amber-600 text-white font-semibold">± Kiredit</button>
+                </div>`).join('') || '<p class="text-teal-300/70 py-3 text-center">Babu wanda aka samu.</p>';
+        }
+        async function adminAddCredits(uid) {
+            const v = prompt('Nawa kiredit za a ƙara? (rubuta lamba mara kyau don cirewa, misali -3)');
+            if (v === null) return;
+            const n = parseInt(v, 10);
+            if (!n || Math.abs(n) > 10000) return admErr('Lamba ba ta dace ba.');
+            const { error } = await sb.rpc('admin_add_credits', { p_user: uid, p_amount: n });
+            if (error) return admErr(error);
+            adminLoadUsers();
+        }
+        async function adminLoadPays() {
+            const { data, error } = await sb.rpc('admin_k_list_payments', { p_limit: 50 });
+            if (error) return admErr(error);
+            $('adm-pays').innerHTML = (data || []).map(p => `
+                <div class="border border-teal-700/60 rounded-xl p-2 mb-2 bg-teal-900/30">
+                    <div class="flex justify-between"><b class="text-amber-300">${fmtN(p.amount_naira)} · ${p.credits} kiredit</b><span class="${p.status === 'success' ? 'text-green-300' : 'text-teal-300/70'}">${escHtml(p.status)}</span></div>
+                    <div class="break-all">${escHtml(p.email || '')}</div>
+                    <div class="text-teal-300/70">${new Date(p.created_at).toLocaleString('en-GB')}</div>
+                </div>`).join('') || '<p class="text-teal-300/70 py-3 text-center">Babu sayen kiredit tukuna.</p>';
+        }
+
+        function setCredits(n) {
+            credits = n;
+            $('credit-display').innerText = n;
+            $('modal-credits').innerText = n;
+        }
+
+        async function refreshCredits() {
+            if (!sb || !loggedInUser) return;
+            const { data } = await sb.from('profiles').select('credits').eq('id', loggedInUser.id).maybeSingle();
+            setCredits((data && data.credits) || 0);
+        }
+
+        function openPay() { if (!loggedInUser) { $('auth-modal').classList.remove('hidden'); return; } refreshCredits(); $('pay-msg').innerText = ''; $('pay-modal').classList.remove('hidden'); }
+        function closePay() { $('pay-modal').classList.add('hidden'); }
+
+        async function startPayment(amountNaira) {
+            $('pay-msg').innerText = '';
+            try {
+                const j = await callFn({ action: 'init', plan: 'credits', amount_naira: amountNaira, callback_url: location.origin + location.pathname });
+                location.href = j.authorization_url;
+            } catch (e) { $('pay-msg').innerText = e.message; }
+        }
+
+        async function logoutUser() {
+            if (sb) await sb.auth.signOut();
+            checkAccess();
+        }
+
+        function showNotification(msg, isError = false) {
+            const toast = document.getElementById('app-toast');
+            toast.className = `transition-all duration-300 p-4 rounded-xl border text-sm text-center font-medium shadow-xl ${
+                isError 
+                ? 'bg-rose-950/90 border-rose-500 text-rose-200' 
+                : 'bg-teal-900/90 border-teal-400 text-teal-100'
+            }`;
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            toast.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 6000);
+        }
+
+        function updateKeyDot() {
+            const el = document.getElementById('custom-api-key'), dot = document.getElementById('key-dot');
+            if (dot && el) dot.classList.toggle('hidden', !!el.value.trim());
+        }
+        function openKey() { document.getElementById('key-modal').classList.remove('hidden'); setTimeout(() => document.getElementById('custom-api-key').focus(), 50); }
+        function closeKey() { updateKeyDot(); document.getElementById('key-modal').classList.add('hidden'); }
+
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('custom-api-key');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function renderMotherInputs() {
+            ['m1', 'm2', 'm3', 'm4'].forEach(mKey => {
+                const container = document.getElementById(`${mKey}-inputs`);
+                if (!container) return;
+                container.innerHTML = '';
+
+                mothers[mKey].forEach((val, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full py-3 rounded-lg border text-lg leading-none tracking-widest transition active:scale-95 '
+                        + (val === 2 ? 'bg-teal-700/50 border-teal-400 text-white' : 'bg-teal-900/40 border-teal-800/60 text-teal-100');
+                    btn.innerText = val === 1 ? '●' : '● ●';
+                    btn.onclick = () => updateDot(mKey, idx, val === 1 ? 2 : 1);
+                    container.appendChild(btn);
+                });
+            });
+        }
+
+        // ====== Hanyoyin zuba: taɓa digo, kwallaye, zane, bazuwa ======
+        let castMethod = 'tap';
+        const rnd12 = () => (crypto.getRandomValues(new Uint8Array(1))[0] & 1) ? 1 : 2;
+        let ballsState = Array(16).fill(0);
+        let drawMarks = Array.from({ length: 16 }, () => []);
+
+        function setMethod(m) {
+            castMethod = m;
+            ['tap', 'balls', 'draw', 'rand'].forEach(k => {
+                $('mt-' + k).className = 'py-2 rounded-lg border ' + (k === m ? 'bg-amber-500 text-teal-950 border-amber-300 font-bold' : 'bg-teal-900/60 text-teal-200 border-teal-700/60');
+            });
+            $('panel-balls').classList.toggle('hidden', m !== 'balls');
+            $('panel-draw').classList.toggle('hidden', m !== 'draw');
+            if (m === 'balls') renderBalls();
+            if (m === 'draw') renderDraw();
+            if (m === 'rand') { randomizeMothers(); showNotification(t('m_done'), false); }
+        }
+
+        const lineTarget = i => ({ key: 'm' + (Math.floor(i / 4) + 1), line: i % 4 });
+
+        function renderBalls() {
+            let html = '';
+            for (let r = 0; r < 4; r++) {
+                html += `<div class="flex items-center gap-2"><span class="w-7 text-[11px] text-teal-300">M${r + 1}</span><div class="grid grid-cols-4 gap-2 flex-1">`;
+                for (let c = 0; c < 4; c++) {
+                    const i = r * 4 + c, v = ballsState[i];
+                    html += v
+                        ? `<div class="h-12 rounded-full bg-teal-700/50 border border-teal-300 text-white flex items-center justify-center tracking-widest">${v === 1 ? '●' : '● ●'}</div>`
+                        : `<button onclick="tapBall(${i})" class="h-12 rounded-full border border-amber-200/60 shadow-lg active:scale-90 transition" style="background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#b45309)"></button>`;
+                }
+                html += '</div></div>';
+            }
+            $('balls-grid').innerHTML = html;
+            $('balls-count').innerText = ballsState.filter(Boolean).length;
+        }
+        function tapBall(i) {
+            if (ballsState[i]) return;
+            const v = rnd12(), { key, line } = lineTarget(i);
+            ballsState[i] = v; mothers[key][line] = v;
+            renderMotherInputs(); renderBalls();
+            if (ballsState.every(Boolean)) showNotification(t('all_done'), false);
+        }
+        function resetBalls() { ballsState = Array(16).fill(0); renderBalls(); }
+
+        function renderDraw() {
+            let html = '';
+            for (let i = 0; i < 16; i++) {
+                const { key, line } = lineTarget(i), marks = drawMarks[i];
+                const val = marks.length ? (marks.length % 2 === 1 ? 1 : 2) : 0;
+                html += `<div class="flex items-center gap-2"><span class="w-12 text-[10px] text-teal-300">${key.toUpperCase()}·${line + 1}</span>
+                    <div onpointerdown="drawTap(event, ${i})" class="relative flex-1 h-9 rounded-lg border border-teal-700/60 bg-teal-950/70 overflow-hidden touch-none" style="touch-action:none">
+                        ${marks.map(m => `<span class="absolute w-2 h-2 rounded-full bg-amber-300" style="left:${m.x}%;top:${m.y}%"></span>`).join('')}
+                    </div>
+                    <span class="w-12 text-end text-[11px] text-teal-200">${marks.length}${val ? ' → ' + (val === 1 ? '●' : '●●') : ''}</span></div>`;
+            }
+            $('draw-grid').innerHTML = html;
+        }
+        function drawTap(ev, i) {
+            const r = ev.currentTarget.getBoundingClientRect();
+            drawMarks[i].push({ x: Math.max(1, Math.min(96, ((ev.clientX - r.left) / r.width) * 100)), y: Math.max(5, Math.min(70, ((ev.clientY - r.top) / r.height) * 100)) });
+            const { key, line } = lineTarget(i);
+            mothers[key][line] = drawMarks[i].length % 2 === 1 ? 1 : 2;
+            renderMotherInputs(); renderDraw();
+        }
+        function resetDraw() { drawMarks = Array.from({ length: 16 }, () => []); renderDraw(); }
+
+        function updateDot(mKey, idx, value) {
+            mothers[mKey][idx] = value;
+            renderMotherInputs();
+        }
+
+        function randomizeMothers() {
+            ['m1', 'm2', 'm3', 'm4'].forEach(mKey => {
+                mothers[mKey] = mothers[mKey].map(() => (Math.random() > 0.5 ? 2 : 1));
+            });
+            renderMotherInputs();
+        }
+
+        function addFigures(figA, figB) {
+            return figA.map((val, idx) => {
+                const sum = val + figB[idx];
+                return sum % 2 === 0 ? 2 : 1;
+            });
+        }
+
+        function createFigureCard(figArray, houseNum, labelOverride = "") {
+            const card = document.createElement('div');
+            card.setAttribute('dir', 'ltr');
+            card.style.cursor = 'pointer';
+            card.onclick = () => inspectHouse(houseNum);
+            card.className = "bg-teal-950/80 border border-teal-700/60 rounded-xl p-2 sm:p-3 flex flex-col items-center justify-between shadow-md hover:border-teal-400 transition";
+            
+            const key = figArray.join('');
+            const info = figuresDB[key] || { name: "Tuta", arabic: "الرمز" };
+
+            let dotsHtml = '<div class="flex flex-col gap-1 my-1 sm:my-2 items-center">';
+            figArray.forEach(val => {
+                if (val === 1) {
+                    dotsHtml += '<div class="w-2.5 h-2.5 rounded-full bg-teal-300 shadow-sm"></div>';
+                } else {
+                    dotsHtml += '<div class="flex gap-1.5"><div class="w-2.5 h-2.5 rounded-full bg-teal-300 shadow-sm"></div><div class="w-2.5 h-2.5 rounded-full bg-teal-300 shadow-sm"></div></div>';
+                }
+            });
+            dotsHtml += '</div>';
+
+            const fl = figLabel(info, key);
+            const label = labelOverride ? labelOverride : `H${houseNum}`;
+
+            card.innerHTML = `
+                <span class="text-[10px] font-bold text-teal-400 uppercase tracking-tight">${label}</span>
+                ${dotsHtml}
+                <span class="text-xs font-bold text-teal-100 mt-1 text-center">${fl[0]}</span>
+                ${fl[1] ? `<span class="text-[10px] text-teal-300/70 arabic-font">${fl[1]}</span>` : ''}
+            `;
+
+            return card;
+        }
+
+        const ALL_PAGES = { home: 'v-home', input: 'page-input', spread: 'spread-section', reading: 'page-reading', salat: 'v-salat', fchats: 'v-fchats', fchat: 'v-fchat', dict: 'v-dict' };
+        function showPage(name) {
+            if (name === 'cast') name = 'input';
+            Object.keys(ALL_PAGES).forEach(k => document.getElementById(ALL_PAGES[k]).classList.toggle('hidden', k !== name));
+            view = name;
+            if (name !== 'fchat') { openPeer = null; if (rec) cancelRec(); }
+            if (name === 'home') startHome(); else stopHome();
+            if (name === 'salat') startSalat(); else stopSalat();
+            if (name === 'fchats') loadChats();
+            if (name === 'dict') renderDict();
+            if (name !== 'fchat') window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function go(v) { showPage(v); }
+
+        async function calculateGeomancy() {
+            if (!loggedInUser) { $('auth-modal').classList.remove('hidden'); return; }
+            if (credits < COST) { showNotification(t('n_low', { n: COST }), true); openPay(); return; }
+            const { data, error } = await sb.rpc('spend_credits');
+            if (error) { showNotification(t('n_err') + error.message, true); return; }
+            if (data === null || typeof data === 'undefined') { await refreshCredits(); showNotification(t('n_low2'), true); openPay(); return; }
+            setCredits(data);
+
+            const userName = document.getElementById('user-name').value.trim() || "Bawan Allah";
+            const questionInput = document.getElementById('user-question').value.trim();
+            const question = questionInput ? questionInput : "Dalilin kasala, nauyin jiki ko cikas a rayuwa";
+
+            // 1. Ummahatu (M1 to M4)
+            const M1 = mothers.m1;
+            const M2 = mothers.m2;
+            const M3 = mothers.m3;
+            const M4 = mothers.m4;
+
+            // 2. Banatu (M5 to M8)
+            const D1 = [M1[0], M2[0], M3[0], M4[0]];
+            const D2 = [M1[1], M2[1], M3[1], M4[1]];
+            const D3 = [M1[2], M2[2], M3[2], M4[2]];
+            const D4 = [M1[3], M2[3], M3[3], M4[3]];
+
+            // 3. Nawafi'u / Nieces (H9 to H12)
+            const N1 = addFigures(M1, M2);
+            const N2 = addFigures(M3, M4);
+            const N3 = addFigures(D1, D2);
+            const N4 = addFigures(D3, D4);
+
+            // 4. Shaidu / Witnesses (H13 & H14)
+            const W1 = addFigures(N1, N2);
+            const W2 = addFigures(N3, N4);
+
+            // 5. Alƙali / Judge (H15)
+            const Judge = addFigures(W1, W2);
+
+            // 6. Sultan / Reconciler (H16)
+            const Sultan = addFigures(Judge, M1);
+
+            // Total 16 Houses array ordered 1 to 16
+            const all16 = [M1, M2, M3, M4, D1, D2, D3, D4, N1, N2, N3, N4, W1, W2, Judge, Sultan];
+            currentSpread = { userName, question, all16 };
+
+            renderSpread(all16, userName, question);
+            showNotification(t('n_spent', { n: COST, m: credits }), false);
+        }
+
+        function buildCards(figures) {
+            // Mothers (houses 1-4) and Daughters (houses 5-8), each in its own section
+            const rowM = document.getElementById('row-mothers');
+            rowM.innerHTML = '';
+            for (let i = 0; i < 4; i++) rowM.appendChild(createFigureCard(figures[i], i + 1));
+            const rowD = document.getElementById('row-daughters');
+            rowD.innerHTML = '';
+            for (let i = 4; i < 8; i++) rowD.appendChild(createFigureCard(figures[i], i + 1));
+
+            // Render Row 2: Houses 9 to 12
+            const row2 = document.getElementById('row-houses-9-12');
+            row2.innerHTML = '';
+            for (let i = 8; i < 12; i++) {
+                row2.appendChild(createFigureCard(figures[i], i + 1));
+            }
+
+            // Render Row 3: Witnesses 13 & 14
+            const row3 = document.getElementById('row-witnesses');
+            row3.innerHTML = '';
+            row3.appendChild(createFigureCard(figures[12], 13, t('w_right')));
+            row3.appendChild(createFigureCard(figures[13], 14, t('w_left')));
+
+            // Render Row 4: Judge (House 15)
+            const row4 = document.getElementById('row-judge');
+            row4.innerHTML = '';
+            row4.appendChild(createFigureCard(figures[14], 15, t('judge')));
+
+            // Render Row 5: Sultan (House 16)
+            const row5 = document.getElementById('row-reconciler');
+            row5.innerHTML = '';
+            row5.appendChild(createFigureCard(figures[15], 16, t('mizan')));
+
+        }
+
+        function renderSpread(figures, userName, question) {
+            showPage('spread');
+            document.getElementById('display-question').innerText = `"${question}"`;
+            
+            const now = new Date();
+            document.getElementById('display-date').innerText = now.toLocaleString(LANG === 'ar' ? 'ar' : LANG === 'en' ? 'en-GB' : 'ha-NG', { dateStyle: 'full', timeStyle: 'short' });
+
+            buildCards(figures);
+
+            // Total Dots Points
+            let totalPoints = 0;
+            figures.forEach(fig => {
+                fig.forEach(dotVal => totalPoints += dotVal);
+            });
+            document.getElementById('total-points-val').innerText = totalPoints;
+
+            // Babu rubutun fassara na jabu: ana nuna fassara ne kawai idan Gemini AI ya amsa
+            document.getElementById('reading-section').classList.add('hidden');
+            document.getElementById('ai-markdown').innerHTML = '';
+            document.getElementById('houses-breakdown-list').innerHTML = '';
+            document.getElementById('malamin-intro-text').innerText = '';
+            document.getElementById('tahlili-text').innerHTML = '';
+            ['remedy-addua', 'remedy-rubutu', 'remedy-hayaki'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+
+        }
+
+        // Gemini AI: salon fassara iri ɗaya da manhajar da ke aiki (rubutu mai sassa 4)
+        function formatMarkdownDark(text) {
+            const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return esc
+                .replace(/^### (.*$)/gim, '<h3 class="text-base font-bold text-teal-300 mt-4 mb-2">$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2 class="text-lg font-bold text-amber-300 border-b border-teal-700 pb-1 mt-5 mb-2">$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1 class="text-xl font-bold text-amber-300 mt-6 mb-3">$1</h1>')
+                .replace(/^\s*[\*\-] (.*$)/gim, '<li class="ml-4 list-disc text-sm my-1">$1</li>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300">$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n\n/g, '<br/><br/>');
+        }
+
+        async function generateGeminiInterpretation() {
+            if (!currentSpread) return;
+            if (!loggedInUser) { $('auth-modal').classList.remove('hidden'); return; }
+            const userApiKey = document.getElementById('custom-api-key').value.trim();
+            if (!userApiKey) {
+                showNotification(t('key_needed'), true);
+                openKey();
+                return;
+            }
+
+            const loadingEl = document.getElementById('gemini-loading');
+            const btnEl = document.getElementById('btn-gemini-interpret');
+            loadingEl.classList.remove('hidden');
+            btnEl.disabled = true;
+
+            const { userName, question, all16 } = currentSpread;
+            let totalPoints = 0;
+            all16.forEach(f => f.forEach(v => totalPoints += v));
+
+            const systemPrompt = `Kai gwanin masanin ilmin Ramli ne da Maganganun Musulunci (Tibb An-Nabawi & Malaman Zaure).
+Yi amfani da sunayen taurarin ramli 16 kamar yadda littafin «الفلك المشحون» ya rubuta su, wajen fassara:
+${Object.values(figuresDB).map(f => f.name + ' (' + f.arabic + ')').join(', ')}
+
+Duk amsarka, har da taken sassan, ta kasance a cikin harshen ${langName()} kawai.
+Raba amsar taka gida 4:
+1. **Amsar Tambaya (Direct Answer)**: Amsa karara akan tambayar mai nema (Malam/Aure/Matsala).
+2. **Binciken Gidaje 16 (Houses Analysis)**: Sharhi akan gidaje (Uwaye, Alkali Gida 15, Khatim Gida 16).
+3. **Matsalar da aka Gano (Identified Issue)**: Tsaiko, makiya, ko tsoro?
+4. **Magani daga Littattafan Musulunci**: Ka zayyana magani a nau'i 3 na gargajiyar Malaman Zaure:
+   - **Addu'a da Zikiri**: Surorin Alkur'ani ko Salatin Annabi.
+   - **Rubutun Sha**: Ayoyin da za a rubuta a wanke a sha.
+   - **Hayaki/Turare**: Turare ko itatuwan da za a yi hayaki dasu don tsari.`;
+
+            let spreadSummary = `Sunan mai tambaya: ${userName}\nTambayar Mai Tambaya: "${question}"\nTotal Nuqta (Points): ${totalPoints}\n\nTsarin Gidaje 16 da Taurarinsu:\n`;
+            all16.forEach((fig, idx) => {
+                const key = fig.join('');
+                const info = figuresDB[key] || { name: 'Sura', arabic: '' };
+                spreadSummary += `Gida ${idx + 1} (${houseTitles[idx]}): ${info.name} (${info.arabic}) [${fig.join(',')}]\n`;
+            });
+
+            const payload = {
+                contents: [{ parts: [{ text: spreadSummary }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${userApiKey}`;
+
+            let resultText = null, delay = 1000;
+            for (let i = 0; i < 3 && !resultText; i++) {
+                try {
+                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (response.ok) {
+                        const data = await response.json();
+                        resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+                    }
+                } catch (e) { console.log(`Gemini retry ${i + 1}`); }
+                if (!resultText && i < 2) { await new Promise(res => setTimeout(res, delay)); delay *= 2; }
+            }
+
+            loadingEl.classList.add('hidden');
+            btnEl.disabled = false;
+
+            if (resultText) {
+                applyGeminiReading(resultText);
+                saveReading(resultText);
+                showNotification(t('n_aiok'), false);
+            } else {
+                showNotification(t('n_aifail'), true);
+            }
+        }
+
+        let lastResult = '';
+        function applyGeminiReading(markdownText) {
+            lastResult = markdownText;
+            document.getElementById('reading-section').classList.remove('hidden');
+            document.getElementById('malam-title').innerText = "Gemini AI";
+            document.getElementById('ai-badge').innerHTML = `<i class="fa-solid fa-robot text-purple-400"></i> Gemini AI Powered`;
+            document.getElementById('ai-markdown').innerHTML = formatMarkdownDark(markdownText);
+            showPage('reading');
+        }
+
+        // ====== Tarihin bincike (ana adanawa a Supabase) ======
+        let historyItems = [];
+        const escHtml = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        async function saveReading(resultText) {
+            try {
+                if (!sb || !loggedInUser || !currentSpread) return;
+                await sb.from('readings').insert({
+                    user_id: loggedInUser.id, kind: 'ramli', question: currentSpread.question || '',
+                    mothers: { m1: mothers.m1, m2: mothers.m2, m3: mothers.m3, m4: mothers.m4, _name: currentSpread.userName },
+                    result: resultText
+                });
+            } catch (e) { console.warn('Ba a adana ba:', e); }
+        }
+
+        async function openHistory() {
+            if (!loggedInUser) { $('auth-modal').classList.remove('hidden'); return; }
+            $('history-modal').classList.remove('hidden');
+            $('history-search').value = '';
+            $('history-list').innerHTML = '<p class="text-teal-300/70 py-4 text-center">' + t('h_loading') + '</p>';
+            const { data, error } = await sb.from('readings').select('*').order('created_at', { ascending: false }).limit(200);
+            if (error) { $('history-list').innerHTML = '<p class="text-rose-300 py-4">' + escHtml(error.message) + '</p>'; return; }
+            historyItems = data || [];
+            renderHistoryList();
+        }
+        function renderHistoryList() {
+            const q = ($('history-search').value || '').trim().toLowerCase();
+            const loc = LANG === 'ar' ? 'ar' : LANG === 'en' ? 'en-GB' : 'ha-NG';
+            const rows = historyItems.map((r, i) => ({ r, i })).filter(({ r }) =>
+                !q || ((r.question || '') + ' ' + ((r.mothers && r.mothers._name) || '') + ' ' + (r.result || '')).toLowerCase().includes(q));
+            if (!rows.length) { $('history-list').innerHTML = '<p class="text-teal-300/70 py-4 text-center">' + t('h_empty') + '</p>'; return; }
+            $('history-list').innerHTML = rows.map(({ r, i }) => `
+                <div class="border border-teal-800/60 rounded-xl p-3 mb-2 bg-teal-900/30">
+                    <div class="flex justify-between text-teal-400/80"><span>${escHtml((r.mothers && r.mothers._name) || '')}</span><span>${new Date(r.created_at).toLocaleString(loc)}</span></div>
+                    <div class="text-sm text-teal-100 my-1">${escHtml((r.question || '').slice(0, 90)) || t('h_noq')}</div>
+                    <div class="flex gap-2 mt-2">
+                        <button onclick="openReading(${i}, 'result')" class="flex-1 py-1.5 rounded-lg bg-purple-700 text-white font-semibold">${t('h_view_result')}</button>
+                        <button onclick="openReading(${i}, 'spread')" class="flex-1 py-1.5 rounded-lg bg-amber-600 text-white font-semibold">${t('h_view_spread')}</button>
+                        <button onclick="deleteReading(${i})" class="px-3 py-1.5 rounded-lg bg-rose-800/70 text-rose-100">${t('h_delete')}</button>
+                    </div>
+                </div>`).join('');
+        }
+        function closeHistory() { $('history-modal').classList.add('hidden'); }
+
+        function buildAll16() {
+            const M1 = mothers.m1, M2 = mothers.m2, M3 = mothers.m3, M4 = mothers.m4;
+            const D1 = [M1[0], M2[0], M3[0], M4[0]], D2 = [M1[1], M2[1], M3[1], M4[1]], D3 = [M1[2], M2[2], M3[2], M4[2]], D4 = [M1[3], M2[3], M3[3], M4[3]];
+            const N1 = addFigures(M1, M2), N2 = addFigures(M3, M4), N3 = addFigures(D1, D2), N4 = addFigures(D3, D4);
+            const W1 = addFigures(N1, N2), W2 = addFigures(N3, N4), Judge = addFigures(W1, W2), Sultan = addFigures(Judge, M1);
+            return [M1, M2, M3, M4, D1, D2, D3, D4, N1, N2, N3, N4, W1, W2, Judge, Sultan];
+        }
+
+        // Buɗe tsohon bincike: ba a cire kiredit ba
+        function openReading(i, mode) {
+            const r = historyItems[i];
+            if (!r || !r.mothers) return;
+            closeHistory();
+            ['m1', 'm2', 'm3', 'm4'].forEach(k => { mothers[k] = [...r.mothers[k]]; });
+            renderMotherInputs();
+            const userName = r.mothers._name || '';
+            const question = r.question || '';
+            $('user-name').value = userName;
+            $('user-question').value = question;
+            const all16 = buildAll16();
+            currentSpread = { userName: userName || 'Bawan Allah', question: question || '-', all16 };
+            renderSpread(all16, currentSpread.userName, currentSpread.question);
+            if (mode === 'spread') { $('reading-section').classList.add('hidden'); showPage('spread'); }
+            else applyGeminiReading(r.result || '');
+        }
+
+        async function deleteReading(i) {
+            const r = historyItems[i];
+            if (!r || !confirm(t('h_del'))) return;
+            const { error } = await sb.from('readings').delete().eq('id', r.id);
+            if (error) showNotification(t('n_err') + error.message, true); else openHistory();
+        }
+
+        // ====== Kwafi da tura sakamako ======
+        function buildShareText() {
+            const name = currentSpread ? currentSpread.userName : '';
+            const q = currentSpread ? currentSpread.question : '';
+            const body = String(lastResult || '').replace(/^\s*[\*\-] /gm, '• ').replace(/\*\*(.*?)\*\*/g, '*$1*').trim();
+            return `${name}\n"${q}"\n\n${body}\n\n— ${t('shared_by')}: ${location.origin}${location.pathname}`;
+        }
+        async function copyResult() {
+            const text = buildShareText();
+            try {
+                await navigator.clipboard.writeText(text);
+                showNotification(t('copied'), false);
+            } catch (e) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showNotification(ok ? t('copied') : t('copy_fail'), !ok);
+                } catch (e2) { showNotification(t('copy_fail'), true); }
+            }
+        }
+        function shareResult() {
+            window.open('https://wa.me/?text=' + encodeURIComponent(buildShareText()), '_blank', 'noopener');
+        }
+
+        function generateMalaminZaureReading(figures, userName, question) {
+            document.getElementById('malam-title').innerText = "Malamin Zaure";
+            document.getElementById('ai-badge').innerHTML = `<i class="fa-solid fa-user-ninja text-amber-400"></i> Malamin Zaure`;
+
+            document.getElementById('malamin-intro-text').innerText = `Ya kai wannan bawan Allah ${userName}, mun kalli zubin ƙasar da aka shimfiɗa a kan tambayarka ta: "${question}". Ga bayanin yadda taurarin gidaje 16 suka bayyana asirin wannan matsala taka daki-daki:`;
+
+            const breakdownContainer = document.getElementById('houses-breakdown-list');
+            breakdownContainer.innerHTML = '';
+
+            figures.forEach((fig, idx) => {
+                const key = fig.join('');
+                const info = figuresDB[key] || { name: "Tuta", arabic: "الرمز", nature: "Bayani na nan tafe." };
+                const hTitle = houseTitles[idx];
+
+                const houseDiv = document.createElement('div');
+                houseDiv.className = "p-3 rounded-lg bg-teal-900/30 border border-teal-800/40";
+
+                let customDesc = getCustomHouseDescription(idx, info, userName);
+
+                houseDiv.innerHTML = `
+                    <p class="font-bold text-teal-300">
+                        <span class="text-amber-400">●</span> ${hTitle} (${info.name} - ${info.arabic}):
+                    </p>
+                    <p class="text-teal-100/90 mt-1 pl-4 leading-relaxed">${customDesc}</p>
+                `;
+                breakdownContainer.appendChild(houseDiv);
+            });
+
+            const judgeInfo = figuresDB[figures[14].join('')] || { name: "Alƙali" };
+            document.getElementById('tahlili-text').innerHTML = `
+                A takaice <strong>${userName}</strong>, binciken Ramli ya nuna cewa matsalar ko buƙatar da kake tambaya a kai tana da dangantaka ta kusa tsakanin zafin jiki/halin da ake ciki da kuma nauyin ruhi. Tauraro a Gida 6 da Hukuncin Alƙali (${judgeInfo.name}) sun tabbatar da cewa:
+                <br><br>
+                1. <strong>Matsalar Ruhi & Iska:</strong> Akwai bibiyar ruhi ko nauyi na iska mara kyau wanda ke saukar da kasala ko toshe basira idan aka natsu.
+                <br>
+                2. <strong>Matsalar Jiki:</strong> Akwai raunin lakoki, sanyi ko zazzabi mai sanyaya jini wanda ke cinye ƙarfin jiki idan an zauna domin wani muhimmin aiki.
+            `;
+
+            document.getElementById('remedy-addua').innerHTML = `
+                <li>Da zaran ka kusa zama karatu ko fara gudanar da bukatar, yi alwala sannan ka karanta <strong>Ayatul Kursiyyu (7)</strong>. A kafa ta ƙarshe, maimaita <em>"Wala ya'uduhu hifzuhuma wahuwal aliyyul azeem"</em> kafa 11.</li>
+                <li>Karanta wannan addu'ar Annabi (SAW) kafa 3: <em>«Allahumma inni a'uzu bika minal-hammi wal-hazani, wal-ajzi wal-kasali...»</em></li>
+                <li>Karanta sunan Allah: <strong>"YĀ FATTĀHU, YĀ 'ALĪM"</strong> kafa 100 domin buɗe ƙofofin fahimta da korar bacci ko kasala.</li>
+            `;
+
+            document.getElementById('remedy-rubutu').innerHTML = `
+                <li>A samu tawada mai kyau (ta zafaran da ruwan wardi), a rubuta: <strong>Suratul Fatiha (7)</strong> da <strong>Suratul Inshirah (7)</strong>.</li>
+                <li>Maimaita ayar: <em>«Rabbi zidni 'ilman, warzuqni fahman»</em> kafa 21.</li>
+                <li>A wanke da ruwa mai kyau, a zuba ɗan garin habbatus sauda da zuma, a riƙa sha safe da dare don wanke sanyin jiki da wartsakar da ƙwakwalwa.</li>
+            `;
+
+            document.getElementById('remedy-hayaki').innerHTML = `
+                <li>A samu <strong>Al-kustul Hindi</strong> a haɗa da garin <strong>Habbatus Sauda</strong> da ɗan <strong>Tafarnuwa</strong> ko turaren <strong>Al-jawiy</strong>.</li>
+                <li>A riƙa sanya garwashi ana yin hayakin ɗakin da kake zama da daddare kafin ka fara karatu ko zama gudanar da aiki.</li>
+                <li>Wannan hayaki yana ƙorar duk wata iska mai saukar da kasala da nauyi.</li>
+            `;
+        }
+
+        function getCustomHouseDescription(houseIdx, figureInfo, userName) {
+            const name = figureInfo.name;
+            const nature = figureInfo.nature;
+
+            const descriptions = [
+                `Tauraron ${name} ya bayyana a matsayin kanka ${userName}. Yana nuna cewa kana da kyakkyawar aniya da sha'awar ci gaba, amma akwai ɗan damuwa ko nauyi na jiki da ke dabaibaye ka.`,
+                `${name} a wannan gida tana nuna ƙarfin kuzarinka da nasarar da kake so ka gina, sai dai akwai buƙatar sake tara ƙarfi don cin nasara.`,
+                `${name} a nan tana nuna karatunka ko abubuwan da kake burin koya. Tauraron ya nuna cewa karatun yana da haske da fa'ida, amma ana buƙatar addu'a da natsuwa.`,
+                `${name} tana nuna yanayin muhallinka da ƙarshen al'amari. Tana buƙatar adana sirri da gyara tsarin zama a muhalli.`,
+                `Tauraron ${name} ya nuna cewa hankalinka yana yawan rabuwa gida-gida. Kana buƙatar maida hankali wuri guda ba tare da fargaba ba.`,
+                `Wannan shine babban gidan cikas! Tauraron ${name} ya tabbatar da cewa akwai ɗan nauyi na ruhi ko ciwon sanyi mai sa jiki ya saki lokacin gudanar da buƙata.`,
+                `${name} a gidan fuskantar juna tana nuna cewa akwai buƙatar samun tsatsauran fahimta tsakaninka da abokan harka ko abokan zama.`,
+                `${name} tana nuna cewa akwai wani tsoro ko nauyi na ɓoye da ke fitar da kuzarinka yayin da ka zauna domin gudanar da manufa.`,
+                `${name} a gida na 9 tana nuna fannin ilimi mai zurfi ko tafiya. Al'amari ne mai daraja da albarka idan aka karya cikas na gida 6.`,
+                `${name} tauraro ne da ke nuna aiki da himma. Ya nuna a baya kana da ƙwarin gwiwa, sai dai a yanzu akwai buƙatar kakkabe kasala.`,
+                `${name} ya shiga gidan burinka! Wannan yana nufin burinka yana samun ɗan jinkiri ta hanyar rashin warware matsalolin jiki da na ruhi.`,
+                `${name} ta nuna cewa duk da cikas da ke jikinka, kana da ƙofa mai girma ta samun nasara idan har ka ɗauki matakan addu'a da magani.`,
+                `${name} ta nuna dakin da kake karatu ko shimfiɗarka tana buƙatar tsarkakewa da ƙamshi domin guje wa nauyin iska.`,
+                `${name} ta nuna cewa idan ka bi hanyar addu'a da neman magani, wannan kasala za ta yaye, haske da basira za su maye gurbin duhu.`,
+                `Alƙali (${name}) ya tabbatar da cewa biyan buƙatarka yana nan kusa, amma dole ne a raba jikinka da nauyin ruhi da raunin jiki.`,
+                `Mizan/Sultan (${name}) ya zartar da cewa: Kai mutum me albarka da za a yi alfahari da shi, sai dai ana buƙatar lazimtar addu'o'i da tsarkake jiki.`
+            ];
+
+            return descriptions[houseIdx] || `${name} (${nature}).`;
+        }
+
+        window.onload = function() {
+            setLang(LANG);
+            renderMotherInputs();
+            const keyEl = document.getElementById('custom-api-key');
+            try { keyEl.value = localStorage.getItem('gemini_api_key') || ''; } catch (e) {}
+            keyEl.addEventListener('input', () => { updateKeyDot(); try { localStorage.setItem('gemini_api_key', keyEl.value.trim()); } catch (e) {} });
+            setMethod('tap');
+            updateKeyDot();
+            checkAccess();
+        };
+    </script>
+    <script>
+    Object.assign(T, {
+        tap_house: { ha: "Taɓa kowane gida don ganin yadda aka lissafa shi", en: "Tap any house to see how it was derived", ar: "المس أي بيت لترى كيف استُخرج" },
+        btn_copychart: { ha: "Kwafi zane", en: "Copy chart", ar: "نسخ الشكل" },
+        btn_img: { ha: "Hoton zane", en: "Chart image", ar: "صورة الشكل" },
+        img_saved: { ha: "An ajiye hoton zane!", en: "Chart image saved!", ar: "تم حفظ صورة الشكل!" },
+        f_house: { ha: "Gida", en: "House", ar: "البيت" },
+        f_mother: { ha: "An zuba shi kai tsaye a matsayin Uwa ta", en: "Cast directly as Mother", ar: "ضُرب مباشرة كأم رقم" },
+        f_row: { ha: "An ciro layi na", en: "Taken as row", ar: "أُخذ السطر" },
+        f_row2: { ha: "daga Iyaye 1, 2, 3 da 4.", en: "from Mothers 1, 2, 3 and 4.", ar: "من الأمهات 1 و2 و3 و4." },
+        f_comb: { ha: "An haɗa gida na", en: "Combined house", ar: "جُمع البيت" },
+        f_and: { ha: "da gida na", en: "and house", ar: "مع البيت" },
+        f_rule: { ha: ". Digo iri ɗaya yana ba da ••, saɓanin haka yana ba da •.", en: ". Matching dots give ••, differing dots give •.", ar: ". النقاط المتشابهة تعطي ••، والمختلفة تعطي •." }
+    });
+    function plainSummary() {
+        const L = [String(currentSpread.userName), currentSpread.question ? String(currentSpread.question) : ''];
+        currentSpread.all16.forEach((f, i) => { const k = f.join(''), info = figuresDB[k] || { name: '?', arabic: '' }; L.push((i + 1) + '. ' + info.name + ' (' + info.arabic + ') [' + k + ']'); });
+        return L.filter(Boolean).join('\n');
+    }
+    // ---- House details ----
+    function inspectHouse(n) {
+        const arr = currentSpread.all16[n - 1], key = arr.join(''), info = figuresDB[key] || { name: '?', arabic: '' }, fl = figLabel(info, key);
+        const nm = i => figLabel(figuresDB[currentSpread.all16[i - 1].join('')] || { name: '?', arabic: '' }, currentSpread.all16[i - 1].join(''))[0];
+        const SUM = { 9: [1, 2], 10: [3, 4], 11: [5, 6], 12: [7, 8], 13: [9, 10], 14: [11, 12], 15: [13, 14], 16: [15, 1] };
+        document.getElementById('hm-badge').textContent = t('f_house') + ' ' + n;
+        document.getElementById('hm-name').textContent = fl[0]; document.getElementById('hm-ar').textContent = LANG === 'ar' ? (FIG_LAT[key] || '') : fl[1];
+        document.getElementById('hm-dots').innerHTML = arr.map(v => v === 1 ? '<div class="w-3 h-3 rounded-full bg-teal-300"></div>' : '<div class="flex gap-2.5"><div class="w-3 h-3 rounded-full bg-teal-300"></div><div class="w-3 h-3 rounded-full bg-teal-300"></div></div>').join('');
+        let f;
+        if (n <= 4) f = t('f_mother') + ' ' + n + '.';
+        else if (n <= 8) f = t('f_row') + ' ' + (n - 4) + ' ' + t('f_row2');
+        else { const [a, b] = SUM[n]; f = t('f_comb') + ' ' + b + ' (' + nm(b) + ') ' + t('f_and') + ' ' + a + ' (' + nm(a) + ')' + t('f_rule'); }
+        document.getElementById('hm-formula').textContent = f;
+        document.getElementById('house-modal').classList.remove('hidden');
+    }
+    function closeHouse() { document.getElementById('house-modal').classList.add('hidden'); }
+    // ---- Copy chart / chart image ----
+    async function copyChartSummary() {
+        if (!currentSpread) return; const text = plainSummary();
+        try { await navigator.clipboard.writeText(text); showNotification(t('copied'), false); }
+        catch (e) { try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); showNotification(ok ? t('copied') : t('copy_fail'), !ok); } catch (e2) { showNotification(t('copy_fail'), true); } }
+    }
+    function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function drawChartCanvas() {
+        const W = 1080, Hh = 1960, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const g = cv.getContext('2d'), all = currentSpread.all16;
+        const bg = g.createLinearGradient(0, 0, 0, Hh); bg.addColorStop(0, '#0B132B'); bg.addColorStop(1, '#14532d'); g.fillStyle = bg; g.fillRect(0, 0, W, Hh);
+        g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        const gold = g.createLinearGradient(0, 40, 0, 120); gold.addColorStop(0, '#fff6c2'); gold.addColorStop(0.5, '#d4a017'); gold.addColorStop(1, '#fbe27a');
+        g.fillStyle = gold; g.font = "bold 62px Amiri, 'Traditional Arabic', 'Noto Naskh Arabic', serif"; g.fillText('لا إله إلا الله محمد رسول الله', W / 2, 110);
+        g.fillStyle = '#fff'; g.font = 'bold 46px system-ui, sans-serif'; g.fillText(String(currentSpread.userName).slice(0, 34), W / 2, 190);
+        let y = 235;
+        if (currentSpread.question) { g.fillStyle = '#cbd5e1'; g.font = '30px system-ui, sans-serif'; const words = String(currentSpread.question).split(' '); let line = '', lines = [];
+            words.forEach(w => { if ((line + ' ' + w).length > 48) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); }); lines.push(line);
+            lines.slice(0, 3).forEach(l => { g.fillText(l, W / 2, y); y += 40; }); }
+        g.fillStyle = '#94a3b8'; g.font = '24px system-ui, sans-serif'; g.fillText(new Date().toLocaleString(LANG === 'ar' ? 'ar' : LANG === 'en' ? 'en-GB' : 'ha-NG'), W / 2, y + 6); y += 50;
+        const card = (n, x, yy, w, hh, hl, bd) => {
+            const key = all[n - 1].join(''), info = figuresDB[key] || { name: '?', arabic: '' }, fl = figLabel(info, key);
+            rr(g, x, yy, w, hh, 18); g.fillStyle = hl || '#151E3F'; g.fill(); g.lineWidth = 2; g.strokeStyle = bd || '#334155'; g.stroke();
+            g.fillStyle = '#94a3b8'; g.font = 'bold 24px system-ui, sans-serif'; g.textAlign = 'left'; g.fillText(n, x + 12, yy + 32); g.textAlign = 'center';
+            g.fillStyle = '#fff'; all[n - 1].forEach((v, i) => { const cy = yy + 62 + i * 50; if (v === 1) { g.beginPath(); g.arc(x + w / 2, cy, 11, 0, 7); g.fill(); } else { [-1, 1].forEach(sg => { g.beginPath(); g.arc(x + w / 2 + sg * 21, cy, 11, 0, 7); g.fill(); }); } });
+            g.fillStyle = '#fff'; g.font = 'bold 28px system-ui, sans-serif'; g.fillText(fl[0], x + w / 2, yy + hh - 46, w - 8);
+            g.fillStyle = '#94a3b8'; g.font = "22px Amiri, 'Traditional Arabic', serif"; g.fillText(fl[1] || (FIG_LAT[key] || ''), x + w / 2, yy + hh - 16, w - 8);
+        };
+        const m = 40, w4 = (W - 2 * m - 3 * 16) / 4, label = (txt, yy, col) => { g.fillStyle = col || '#94a3b8'; g.font = 'bold 24px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(txt, W / 2, yy); };
+        [[t('sec_m'), [1, 2, 3, 4]], [t('sec_d'), [5, 6, 7, 8]], [t('s34'), [9, 10, 11, 12]]].forEach(([lb, ns]) => { label(lb, y); y += 14; ns.forEach((n, i) => card(n, m + (3 - i) * (w4 + 16), y, w4, 300)); y += 300 + 50; });
+        label(t('s35') + '   |   ' + t('s36') + '   |   ' + t('s37'), y); y += 14;
+        card(14, m, y, w4, 300); card(13, m + (w4 + 16), y, w4, 300); card(15, m + 2 * (w4 + 16), y, w4, 300, '#1B254B', '#fbbf24'); card(16, m + 3 * (w4 + 16), y, w4, 300, '#182347', '#22d3ee'); y += 300 + 50;
+        let total = 0; all.forEach(f => f.forEach(v => total += v));
+        g.fillStyle = '#4ade80'; g.font = 'bold 28px system-ui, sans-serif'; g.fillText(t('s38') + ' ' + total, W / 2, y);
+        return cv;
+    }
+    function shareChartImage() {
+        if (!currentSpread) return;
+        drawChartCanvas().toBlob(async b => {
+            if (!b) return; const f = new File([b], 'ramli.png', { type: 'image/png' });
+            try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: String(currentSpread.userName) }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+            const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ramli-' + Date.now() + '.png'; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 5000); showNotification(t('img_saved'), false);
+        }, 'image/png');
+    }
+    </script>
+    <script>
+    // ===== Ported from the first app: menu, clock + Chogadiya, prayer times + Qibla, friends chat, 16 figures =====
+    const T1 = {
+ ha: { namePh:"RUBUTA SUNA ANAN", questionPh:"RUBUTA TAMBAYA ANAN (ZABI)", tapHint:"Taɓa digo don canza 1 (•) ko 2 (••)", reset:"Sakewa", auto:"Zuba da Kanka", cast:"HAIFAR DA ƘASA", guide:"YADDA AKE ZUBA ƘASA",
+  subject:"Sunan Bincike", daughters:"← 'Ya'ya (8 - 5)", mothersH:"Iyaye (4 - 1) →", nieces:"Jikoki (12 - 9)", witnesses:"Shaidu (14 & 13)", judge:"Alƙali (15)", reconciler:"Mai Sulhu (16)", totalDots:"JIMLAR DIGO:", tapHouse:"Taɓa kowane gida don ganin yadda aka lissafa shi", interpret:"NEMI FASSARA",
+  chatTitle:"Tattaunawa da AI", chatPh:"Yi tambaya a kan wannan zane...", send:"Aika", thinking:"AI yana tunani...", you:"Kai", ai:"AI",
+  histTitle:"Tarihin Bincike", histEmpty:"Babu bincike da aka adana tukuna.", histSearch:"Nemi suna ko tambaya...", open:"Buɗe", del:"Goge", delQ:"A goge wannan bincike?", back:"← Komawa", dictTitle:"Taurari 16 na Ramli",
+  navCast:"Zuba Ƙasa", navHistory:"Tarihin Bincike", navDict:"Taurari 16", navKey:"Gemini API Key", navGuide:"Yadda Ake Zuba Ƙasa", theme:"Haske/Duhu", logout:"Fita",
+  keyTitle:"Gemini API Key (kyauta)", keyDesc:"Don fassarar AI da tattaunawa, kana buƙatar Gemini API Key naka na kyauta. Ɗauko shi, sannan ka liƙa a nan.", keyGet:"Buɗe Google AI Studio don ɗauko key", keyNote:"Key ɗin yana a wayarka kawai.", save:"Adana", keyNeeded:"Ka fara saka Gemini API Key naka (maɓallin 🔑).",
+  email:"Imel", password:"Kalmar sirri (aƙalla haruffa 6)", login:"Shiga", register:"Yi rajista", haveAcc:"Kana da asusu? Shiga", noAcc:"Ba ka da asusu? Yi rajista", confirmMail:"Duba imel ɗinka don tabbatar da asusu, sannan ka shiga.",
+  needName:"Dan Allah ka rubuta suna.", copied:"An kwafi!", saved:"An adana!", noChat:"Babu abin da za a adana tukuna.",
+  errLimit:"Ka kai iyakar key ɗinka na kyauta. Ka jira ɗan lokaci ka sake gwadawa.", errKey:"Gemini API Key bai daidai ba. Ka sake saka shi (🔑).", errBusy:"Google yana da aiki yanzu. Ka sake gwadawa nan da ɗan lokaci.", errGen:"Ba a samu amsa ba. Duba intanet ka sake gwadawa.",
+  house:"Gida", fMother:"An zuba shi kai tsaye a matsayin Uwa ta", fDaughter:"An ciro layi na", fDaughter2:"daga Iyaye 1, 2, 3 da 4.", fCombine:"An haɗa gida na", fAnd:"da gida na", fRule:". Digo iri ɗaya yana ba da ••, saɓanin haka yana ba da •.",
+  navHome:"Agogo", homeEnter:"SHIGA ZUBA ƘASA", chTitle:"Chogadiya", chDay:"Sa'o'in Rana", chNight:"Sa'o'in Dare", chLeft:"ya rage", chRise:"Fitowar rana", chSet:"Faɗuwar rana", chApprox:"Ana amfani da 6:00 da 18:00 (ba a samu wurinka ba)", chLoc:"An lissafa bisa wurinka",
+  fullName:"Cikakken suna (suna da sunan uba)", needFull:"Dan Allah ka rubuta cikakken sunanka.", forgot:"Ka manta kalmar sirri?", needEmail:"Ka fara rubuta imel ɗinka a sama.", resetSent:"An aiko hanyar sabunta kalmar sirri zuwa imel ɗinka. Ka duba inbox (da spam).", newPassTitle:"Sabuwar Kalmar Sirri", newPassPh:"Sabuwar kalmar sirri (aƙalla haruffa 6)", newPassSave:"Adana", passChanged:"An canja kalmar sirri!",
+  navChats:"Hira da Abokai", navName:"Canja Sunana", fcTitle:"Tattaunawa da Abokai", fcAll:"Kowa (Ƙungiya)", fcAllSub:"Saƙon da kowane mai amfani zai gani", fcSearch:"Nemi suna...", fcPh:"Rubuta saƙo...", fcEmpty:"Babu saƙo tukuna. Fara tattaunawa!", fcFail:"Ba a aika saƙon ba. Duba intanet ka sake gwadawa.", fcNamePrompt:"Rubuta sunanka da abokai za su gani:", fcSetup:"Ba a kammala saita chat ɗin ba tukuna. Ana buƙatar a gudanar da fayil ɗin supabase-chat-setup.sql a Supabase (SQL Editor).",
+  navSalat:"Lokutan Sallah", navBlocked:"Waɗanda Aka Toshe", navAvatar:"Canja Hotona", navNotif:"Sanarwa", navInstall:"Sanya a Waya", installHow:"A Safari: latsa Share, sannan 'Add to Home Screen'. A Chrome: latsa ⋮ sannan 'Install app'.", notifOn:"An kunna sanarwa.", notifOff:"An hana sanarwa a browser ɗinka. Ka kunna ta a settings.", notifNo:"Wannan browser ɗin ba ya goyon bayan sanarwa.", fcBlock:"Toshe", fcUnblock:"Cire Toshe", fcReport:"Kai Rahoto", fcDelete:"Goge", fcBlockQ:"A toshe wannan mutumin? Ba za ka ƙara ganin saƙonninsa ba.", fcDelQ:"A goge wannan saƙon?", fcReportQ:"Me ya sa kake kai rahoto? (zaɓi)", fcReported:"An aika rahoto. Na gode.", fcBlocked:"An toshe shi.", fcUnblocked:"An cire toshe.", fcNoBlocked:"Babu wanda ka toshe.", fcVoice:"🎤 Saƙon murya", fcNoMic:"Ba a samu damar makirufo ba.", fcRecording:"Ana rikodi…", fcVoiceFail:"Ba a aika saƙon murya ba.", fcPhotoDone:"An canja hoto!", fcPhotoFail:"Ba a loda hoto ba.",
+  sTitle:"Lokutan Sallah & Alƙibla", pFajr:"Asuba", pSun:"Fitowar rana", pDhuhr:"Azahar", pAsr:"La'asar", pMaghrib:"Magariba", pIsha:"Isha'i", sNext:"Sallah ta gaba", sLeft:"ya rage", sMethod:"Hanyar lissafi", sAsrStd:"La'asar: na al'ada", sAsrHan:"La'asar: Hanafi", sRemind:"Tunatar da ni lokacin Sallah", sNoLoc:"Ba a samu wurinka ba. Ka ba da izinin wuri don ganin lokutan Sallah.", sAskLoc:"Ba da izinin wuri", sQibla:"Alƙibla", sQiblaDeg:"Alƙibla tana digiri", sQiblaHint:"Ka riƙe wayarka a kwance ka juya har 🕋 ya nuna sama.", sCompass:"Kunna kamfas", sNoSensor:"Wayarka ba ta ba da bayanan kamfas ba.", sNote:"Ana lissafa lokutan ne a cikin wayarka bisa wurinka. Ka kwatanta da masallacin yankinka.", sRemOn:"An kunna tunatarwa.", sRemOff:"An kashe tunatarwa.", sTimeFor:"Lokacin Sallah ya yi:", homeSalat:"Lokutan Sallah da Alƙibla ›",
+  imgSaved:"An ajiye hoton zane!",
+  navAdmin:"Sashen Admin", adReports:"Rahotanni", adUsers:"Masu Amfani", adSearch:"Nemi suna...", adStUsers:"Masu amfani", adStMsgs:"Saƙonni", adStVoice:"Murya", adStOpen:"Rahotanni a buɗe", adStBans:"An hana", adBan:"Hana shi", adUnban:"Cire hani", adBanned:"An hana shi", adResolve:"Rufe rahoto", adDelMsg:"Goge saƙo", adPurge:"Goge saƙonnin ƙungiyarsa", adPurgeQ:"A goge duk saƙonnin da wannan mutumin ya aika a ƙungiyar Kowa?", adBanQ:"A hana wannan mutumin aika saƙo a manhajar?", adReasonQ:"Dalili (zaɓi):", adNone:"Babu komai a nan.", adGone:"(an riga an goge saƙon)", adFrom:"Mai rahoto", adAbout:"Wanda aka kai rahoton", adDone:"An yi.", adSetup:"Ba a kammala saita admin ba. Gudanar da supabase-admin-setup.sql.", fcBanned:"An hana ka aika saƙo a manhajar.",
+  chTabD:"RANA", chTabN:"DARE", lgEx:"Mai Kyau Ƙwarai", lgGood:"Mai Kyau", lgNorm:"Matsakaici", lgBad:"Maras Kyau",
+  bookSrc:"Tushen littafi", bookMissing:"Ba a samo fayil ɗin book.js ba, don haka AI zai amsa ba tare da littafin ba. Ka sa book.js a wuri ɗaya da manhajar.",
+  credTitle:"Kiredit", credBuy:"Saya", credBal:"Kiredit ɗinka", credPkgs:"Zaɓi fakitin kiredit", credHist:"Tarihin kiredit", credNone:"Babu tarihi tukuna.",
+  credCostInfo:"Fassarar tambaya = 🪙3 • kowane saƙo a chat = 🪙1", credSecure:"Ana biya ta Paystack (kati, banki ko USSD). Kiredit yana shigowa nan take bayan biya.",
+  credOne:"kiredit ɗaya", credCredits:"kiredit", credBestVal:"Mafi riba", credBuying:"Ana buɗe biyan kuɗi…", credChecking:"Ana tabbatar da biyanka…",
+  credAdded:"An ƙara kiredit", credAlready:"An riga an ƙara wannan biya.", credNotPaid:"Ba a kammala biyan ba. Idan an cire maka kuɗi, jira ɗan lokaci ka buɗe wannan shafi.", credPayFail:"Ba a iya buɗe biyan kuɗi. Ka sake gwadawa.", credLoadFail:"Ba a iya kawo fakitin. Ka duba haɗin intanet.",
+  errCredit:"Kiredit ɗinka ya ƙare. Ka sayi kiredit don ci gaba.", errAuth:"Zaman shigarka ya ƙare. Ka sake shiga.", credNeed:"Kana buƙatar aƙalla 🪙{n} don wannan. Ka sayi kiredit.",
+  rWelcome:"Kyautar maraba", rPurchase:"Saye", rInterpret:"Fassarar tambaya", rChat:"Saƙon chat", rRefund:"Mayar da kiredit", rAdmin:"Daga admin",
+  adStRev:"Kuɗin da aka samu (₦)", adGrant:"Ƙara kiredit", adGrantAsk:"Nawa za a ƙara? (lamba mara kyau tana cirewa)", adGranted:"An sabunta kiredit ɗin.",
+  keyBad:"Wannan ba Gemini API Key ba ne. Yana farawa da AIza ko AQ. Ka kwafo shi daga aistudio.google.com/apikey.",
+  errBanned:"An rufe asusunka. Ka tuntuɓi admin.",
+  sSensorHelp:"Ka je Chrome ⋮ → Settings → Site settings → Motion sensors, ka ba da izini (Allow), sannan ka sake gwadawa. Idan wayarka ba ta da kamfas, yi amfani da lambar digiri da aka nuna.",
+  mother:"Uwa", lang:"ha",
+  guideBody:"<b>1.</b> Rubuta suna (da tambaya idan kana so).<br><b>2.</b> Zuba Iyaye 4 (Uwa 1 a dama): taɓa kowane layi don 1 ko 2 digo, ko 'Zuba da Kanka'.<br><b>3.</b> Latsa HAIFAR DA ƘASA don ganin gidaje 16.<br><b>4.</b> Latsa NEMI FASSARA don tattaunawa da AI a kan zanenka. Za ka buƙaci Gemini key naka (🔑).",
+  aiLang:"Hausa", sysIntro:"Kai gwanin masanin ilmin Ramli ne. Ka yi amfani da sunayen taurari 16 kamar yadda aka saba a ilmin Ramli." },
+ en: { namePh:"ENTER NAME HERE", questionPh:"ENTER QUESTION HERE (OPTIONAL)", tapHint:"Tap dots to switch 1 (•) or 2 (••)", reset:"Reset", auto:"Auto-cast", cast:"CAST THE CHART", guide:"HOW TO CAST",
+  subject:"Reading Subject", daughters:"← Daughters (8 - 5)", mothersH:"Mothers (4 - 1) →", nieces:"Nieces (12 - 9)", witnesses:"Witnesses (14 & 13)", judge:"Judge (15)", reconciler:"Reconciler (16)", totalDots:"TOTAL DOTS:", tapHouse:"Tap any house to see how it was derived", interpret:"INTERPRET",
+  chatTitle:"Chat with AI", chatPh:"Ask about this chart...", send:"Send", thinking:"AI is thinking...", you:"You", ai:"AI",
+  histTitle:"Reading History", histEmpty:"No saved readings yet.", histSearch:"Search name or question...", open:"Open", del:"Delete", delQ:"Delete this reading?", back:"← Back", dictTitle:"The 16 Figures",
+  navCast:"Cast Chart", navHistory:"Reading History", navDict:"16 Figures", navKey:"Gemini API Key", navGuide:"How to Cast", theme:"Light/Dark", logout:"Log out",
+  keyTitle:"Gemini API Key (free)", keyDesc:"For AI interpretation and chat you need your own free Gemini API key. Get it, then paste it here.", keyGet:"Open Google AI Studio to get a key", keyNote:"The key stays on your phone only.", save:"Save", keyNeeded:"Please set your Gemini API key first (🔑 button).",
+  email:"Email", password:"Password (at least 6 characters)", login:"Sign in", register:"Sign up", haveAcc:"Have an account? Sign in", noAcc:"No account? Sign up", confirmMail:"Check your email to confirm your account, then sign in.",
+  needName:"Please enter a name.", copied:"Copied!", saved:"Saved!", noChat:"Nothing to save yet.",
+  errLimit:"You hit your free key's limit. Wait a while and try again.", errKey:"The Gemini API key is not valid. Please set it again (🔑).", errBusy:"Google is busy right now. Please try again shortly.", errGen:"No answer received. Check your connection and try again.",
+  house:"House", fMother:"Cast directly as Mother", fDaughter:"Taken as row", fDaughter2:"from Mothers 1, 2, 3 and 4.", fCombine:"Combined house", fAnd:"and house", fRule:". Matching dots give ••, differing dots give •.",
+  navHome:"Clock", homeEnter:"ENTER CAST", chTitle:"Chogadiya", chDay:"Day Hours", chNight:"Night Hours", chLeft:"left", chRise:"Sunrise", chSet:"Sunset", chApprox:"Using 06:00 / 18:00 (location unavailable)", chLoc:"Based on your location",
+  fullName:"Full name", needFull:"Please enter your full name.", forgot:"Forgot password?", needEmail:"Enter your email above first.", resetSent:"A password reset link was sent to your email. Check your inbox (and spam).", newPassTitle:"New Password", newPassPh:"New password (at least 6 characters)", newPassSave:"Save", passChanged:"Password changed!",
+  navChats:"Chat with Friends", navName:"Change My Name", fcTitle:"Chat with Friends", fcAll:"Everyone (Group)", fcAllSub:"Messages every user can see", fcSearch:"Search name...", fcPh:"Type a message...", fcEmpty:"No messages yet. Start chatting!", fcFail:"Message not sent. Check your connection and try again.", fcNamePrompt:"Enter the name your friends will see:", fcSetup:"Chat is not set up yet. Run the supabase-chat-setup.sql file in Supabase (SQL Editor).",
+  navSalat:"Prayer Times", navBlocked:"Blocked Users", navAvatar:"Change Photo", navNotif:"Notifications", navInstall:"Install App", installHow:"Safari: tap Share, then 'Add to Home Screen'. Chrome: tap ⋮ then 'Install app'.", notifOn:"Notifications enabled.", notifOff:"Notifications are blocked in your browser. Enable them in settings.", notifNo:"This browser does not support notifications.", fcBlock:"Block", fcUnblock:"Unblock", fcReport:"Report", fcDelete:"Delete", fcBlockQ:"Block this person? You will no longer see their messages.", fcDelQ:"Delete this message?", fcReportQ:"Why are you reporting this? (optional)", fcReported:"Report sent. Thank you.", fcBlocked:"Blocked.", fcUnblocked:"Unblocked.", fcNoBlocked:"You have not blocked anyone.", fcVoice:"🎤 Voice message", fcNoMic:"Microphone is not available.", fcRecording:"Recording…", fcVoiceFail:"Voice message failed.", fcPhotoDone:"Photo updated!", fcPhotoFail:"Photo upload failed.",
+  sTitle:"Prayer Times & Qibla", pFajr:"Fajr", pSun:"Sunrise", pDhuhr:"Dhuhr", pAsr:"Asr", pMaghrib:"Maghrib", pIsha:"Isha", sNext:"Next prayer", sLeft:"left", sMethod:"Method", sAsrStd:"Asr: standard", sAsrHan:"Asr: Hanafi", sRemind:"Remind me at prayer time", sNoLoc:"Location not available. Allow location to see prayer times.", sAskLoc:"Allow location", sQibla:"Qibla", sQiblaDeg:"Qibla is at", sQiblaHint:"Hold your phone flat and turn until 🕋 points up.", sCompass:"Start compass", sNoSensor:"Compass sensor is not available.", sNote:"Times are calculated on your phone from your location. Compare with your local mosque.", sRemOn:"Reminders on.", sRemOff:"Reminders off.", sTimeFor:"It is time for", homeSalat:"Prayer times & Qibla ›",
+  imgSaved:"Chart image saved!",
+  navAdmin:"Admin Panel", adReports:"Reports", adUsers:"Users", adSearch:"Search name...", adStUsers:"Users", adStMsgs:"Messages", adStVoice:"Voice", adStOpen:"Open reports", adStBans:"Banned", adBan:"Ban", adUnban:"Unban", adBanned:"Banned", adResolve:"Resolve", adDelMsg:"Delete message", adPurge:"Delete his group messages", adPurgeQ:"Delete all group messages this person sent?", adBanQ:"Ban this person from sending messages?", adReasonQ:"Reason (optional):", adNone:"Nothing here.", adGone:"(message already deleted)", adFrom:"Reporter", adAbout:"Reported", adDone:"Done.", adSetup:"Admin is not set up yet. Run supabase-admin-setup.sql.", fcBanned:"You are banned from sending messages.",
+  chTabD:"DAY", chTabN:"NIGHT", lgEx:"Excellent", lgGood:"Good", lgNorm:"Normal", lgBad:"Unfavourable",
+  bookSrc:"Book sources", bookMissing:"book.js was not found, so the AI will answer without the book. Put book.js next to the app.",
+  credTitle:"Credits", credBuy:"Buy", credBal:"Your credits", credPkgs:"Choose a credit pack", credHist:"Credit history", credNone:"No history yet.",
+  credCostInfo:"Question interpretation = 🪙3 • each chat message = 🪙1", credSecure:"Paid securely via Paystack (card, bank or USSD). Credits arrive instantly after payment.",
+  credOne:"per credit", credCredits:"credits", credBestVal:"Best value", credBuying:"Opening payment…", credChecking:"Confirming your payment…",
+  credAdded:"Credits added", credAlready:"This payment was already credited.", credNotPaid:"Payment was not completed. If you were charged, wait a moment and reopen this page.", credPayFail:"Could not start the payment. Please try again.", credLoadFail:"Could not load the packs. Check your connection.",
+  errCredit:"You are out of credits. Buy credits to continue.", errAuth:"Your session expired. Please log in again.", credNeed:"You need at least 🪙{n} for this. Buy credits.",
+  rWelcome:"Welcome gift", rPurchase:"Purchase", rInterpret:"Question interpretation", rChat:"Chat message", rRefund:"Refund", rAdmin:"From admin",
+  adStRev:"Revenue (₦)", adGrant:"Add credits", adGrantAsk:"How many credits to add? (negative removes)", adGranted:"Credits updated.",
+  keyBad:"That is not a Gemini API key. It starts with AIza or AQ. Copy it from aistudio.google.com/apikey.",
+  errBanned:"Your account has been disabled. Contact the admin.",
+  sSensorHelp:"Go to Chrome ⋮ → Settings → Site settings → Motion sensors, set it to Allow, then try again. If your phone has no compass, use the degrees shown.",
+  mother:"Mother", lang:"en",
+  guideBody:"<b>1.</b> Enter a name (and a question if you like).<br><b>2.</b> Cast the 4 Mothers (Mother 1 on the right): tap each row for 1 or 2 dots, or 'Auto-cast'.<br><b>3.</b> Tap CAST THE CHART to see the 16 houses.<br><b>4.</b> Tap INTERPRET to chat with the AI about your chart. You need your own Gemini key (🔑).",
+  aiLang:"English", sysIntro:"You are an expert in the science of Raml (geomancy). Use the traditional names of the 16 figures." },
+ ar: { namePh:"اكتب الاسم هنا", questionPh:"اكتب السؤال هنا (اختياري)", tapHint:"المس النقاط للتبديل بين 1 (•) أو 2 (••)", reset:"إعادة", auto:"عشوائي", cast:"اضرب الرمل", guide:"طريقة الضرب",
+  subject:"اسم القراءة", daughters:"← البنات (8 - 5)", mothersH:"الأمهات (4 - 1) →", nieces:"بنات البنات (12 - 9)", witnesses:"الشاهدان (14 و 13)", judge:"القاضي (15)", reconciler:"المصلح (16)", totalDots:"مجموع النقاط:", tapHouse:"المس أي بيت لترى كيف استُخرج", interpret:"فسّر",
+  chatTitle:"محادثة مع الذكاء الاصطناعي", chatPh:"اسأل عن هذا الشكل...", send:"إرسال", thinking:"الذكاء الاصطناعي يفكر...", you:"أنت", ai:"الذكاء",
+  histTitle:"سجل القراءات", histEmpty:"لا توجد قراءات محفوظة بعد.", histSearch:"ابحث بالاسم أو السؤال...", open:"فتح", del:"حذف", delQ:"هل تريد حذف هذه القراءة؟", back:"→ رجوع", dictTitle:"الأشكال الستة عشر",
+  navCast:"اضرب الرمل", navHistory:"سجل القراءات", navDict:"الأشكال الستة عشر", navKey:"مفتاح Gemini API", navGuide:"طريقة الضرب", theme:"فاتح/داكن", logout:"خروج",
+  keyTitle:"مفتاح Gemini API (مجاني)", keyDesc:"للتفسير والمحادثة تحتاج إلى مفتاح Gemini API مجاني خاص بك. احصل عليه ثم الصقه هنا.", keyGet:"افتح Google AI Studio للحصول على مفتاح", keyNote:"يبقى المفتاح على هاتفك فقط.", save:"حفظ", keyNeeded:"أدخل مفتاح Gemini API أولاً (زر 🔑).",
+  email:"البريد الإلكتروني", password:"كلمة المرور (6 أحرف على الأقل)", login:"دخول", register:"إنشاء حساب", haveAcc:"لديك حساب؟ ادخل", noAcc:"ليس لديك حساب؟ سجّل", confirmMail:"تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.",
+  needName:"من فضلك اكتب الاسم.", copied:"تم النسخ!", saved:"تم الحفظ!", noChat:"لا يوجد ما يُحفظ بعد.",
+  errLimit:"بلغ مفتاحك المجاني حدّه. انتظر قليلاً ثم أعد المحاولة.", errKey:"مفتاح Gemini API غير صالح. أدخله من جديد (🔑).", errBusy:"Google مشغول الآن. أعد المحاولة بعد قليل.", errGen:"لم نحصل على إجابة. تحقق من الاتصال وأعد المحاولة.",
+  house:"البيت", fMother:"ضُرب مباشرة كأم رقم", fDaughter:"أُخذ السطر", fDaughter2:"من الأمهات 1 و2 و3 و4.", fCombine:"جُمع البيت", fAnd:"مع البيت", fRule:". النقاط المتشابهة تعطي ••، والمختلفة تعطي •.",
+  navHome:"الساعة", homeEnter:"ادخل إلى الضرب", chTitle:"شوغاديا", chDay:"ساعات النهار", chNight:"ساعات الليل", chLeft:"متبقي", chRise:"الشروق", chSet:"الغروب", chApprox:"يُستخدم 6:00 و18:00 (الموقع غير متاح)", chLoc:"حسب موقعك",
+  fullName:"الاسم الكامل", needFull:"من فضلك اكتب اسمك الكامل.", forgot:"نسيت كلمة المرور؟", needEmail:"اكتب بريدك الإلكتروني أعلاه أولاً.", resetSent:"أُرسل رابط إعادة تعيين كلمة المرور إلى بريدك. تحقق من الوارد (والرسائل غير المرغوبة).", newPassTitle:"كلمة مرور جديدة", newPassPh:"كلمة المرور الجديدة (6 أحرف على الأقل)", newPassSave:"حفظ", passChanged:"تم تغيير كلمة المرور!",
+  navChats:"دردشة مع الأصدقاء", navName:"تغيير اسمي", fcTitle:"دردشة مع الأصدقاء", fcAll:"الجميع (مجموعة)", fcAllSub:"رسائل يراها كل مستخدم", fcSearch:"ابحث بالاسم...", fcPh:"اكتب رسالة...", fcEmpty:"لا توجد رسائل بعد. ابدأ المحادثة!", fcFail:"لم تُرسل الرسالة. تحقق من الاتصال وأعد المحاولة.", fcNamePrompt:"اكتب الاسم الذي سيراه أصدقاؤك:", fcSetup:"لم يتم إعداد الدردشة بعد. شغّل ملف supabase-chat-setup.sql في Supabase (SQL Editor).",
+  navSalat:"مواقيت الصلاة", navBlocked:"المحظورون", navAvatar:"تغيير الصورة", navNotif:"الإشعارات", navInstall:"تثبيت التطبيق", installHow:"في Safari: اضغط مشاركة ثم 'إضافة إلى الشاشة الرئيسية'. في Chrome: اضغط ⋮ ثم 'تثبيت التطبيق'.", notifOn:"تم تفعيل الإشعارات.", notifOff:"الإشعارات محظورة في المتصفح. فعّلها من الإعدادات.", notifNo:"هذا المتصفح لا يدعم الإشعارات.", fcBlock:"حظر", fcUnblock:"إلغاء الحظر", fcReport:"إبلاغ", fcDelete:"حذف", fcBlockQ:"حظر هذا الشخص؟ لن ترى رسائله بعد الآن.", fcDelQ:"حذف هذه الرسالة؟", fcReportQ:"لماذا تبلّغ؟ (اختياري)", fcReported:"تم إرسال البلاغ. شكراً.", fcBlocked:"تم الحظر.", fcUnblocked:"تم إلغاء الحظر.", fcNoBlocked:"لم تحظر أحداً.", fcVoice:"🎤 رسالة صوتية", fcNoMic:"الميكروفون غير متاح.", fcRecording:"جارٍ التسجيل…", fcVoiceFail:"فشل إرسال الرسالة الصوتية.", fcPhotoDone:"تم تحديث الصورة!", fcPhotoFail:"فشل رفع الصورة.",
+  sTitle:"مواقيت الصلاة والقبلة", pFajr:"الفجر", pSun:"الشروق", pDhuhr:"الظهر", pAsr:"العصر", pMaghrib:"المغرب", pIsha:"العشاء", sNext:"الصلاة القادمة", sLeft:"متبقي", sMethod:"طريقة الحساب", sAsrStd:"العصر: عادي", sAsrHan:"العصر: حنفي", sRemind:"ذكّرني وقت الصلاة", sNoLoc:"الموقع غير متاح. اسمح بالموقع لعرض مواقيت الصلاة.", sAskLoc:"السماح بالموقع", sQibla:"القبلة", sQiblaDeg:"القبلة عند", sQiblaHint:"أمسك هاتفك أفقياً وأدِره حتى يشير 🕋 للأعلى.", sCompass:"تشغيل البوصلة", sNoSensor:"حساس البوصلة غير متاح.", sNote:"تُحسب المواقيت على هاتفك حسب موقعك. قارنها بمسجد منطقتك.", sRemOn:"تم تفعيل التذكير.", sRemOff:"تم إيقاف التذكير.", sTimeFor:"حان وقت", homeSalat:"مواقيت الصلاة والقبلة ›",
+  imgSaved:"تم حفظ صورة الشكل!",
+  navAdmin:"لوحة الإدارة", adReports:"البلاغات", adUsers:"المستخدمون", adSearch:"ابحث بالاسم...", adStUsers:"المستخدمون", adStMsgs:"الرسائل", adStVoice:"صوتية", adStOpen:"بلاغات مفتوحة", adStBans:"محظورون", adBan:"منع", adUnban:"رفع المنع", adBanned:"ممنوع", adResolve:"إغلاق البلاغ", adDelMsg:"حذف الرسالة", adPurge:"حذف رسائله في المجموعة", adPurgeQ:"حذف كل رسائل هذا الشخص في المجموعة؟", adBanQ:"منع هذا الشخص من إرسال الرسائل؟", adReasonQ:"السبب (اختياري):", adNone:"لا شيء هنا.", adGone:"(الرسالة محذوفة)", adFrom:"المُبلِّغ", adAbout:"المُبلَّغ عنه", adDone:"تم.", adSetup:"لم يتم إعداد الإدارة. شغّل supabase-admin-setup.sql.", fcBanned:"أنت ممنوع من إرسال الرسائل.",
+  chTabD:"النهار", chTabN:"الليل", lgEx:"ممتاز", lgGood:"جيد", lgNorm:"عادي", lgBad:"غير موات",
+  bookSrc:"المصدر من الكتاب", bookMissing:"لم يُعثر على book.js، لذا سيجيب الذكاء دون الكتاب. ضع book.js بجانب التطبيق.",
+  credTitle:"الرصيد", credBuy:"شراء", credBal:"رصيدك", credPkgs:"اختر باقة رصيد", credHist:"سجل الرصيد", credNone:"لا يوجد سجل بعد.",
+  credCostInfo:"تفسير السؤال = 🪙3 • كل رسالة محادثة = 🪙1", credSecure:"الدفع عبر Paystack بأمان (بطاقة أو بنك أو USSD). يُضاف الرصيد فور الدفع.",
+  credOne:"للرصيد الواحد", credCredits:"رصيد", credBestVal:"الأوفر", credBuying:"جارٍ فتح الدفع…", credChecking:"جارٍ تأكيد دفعتك…",
+  credAdded:"تمت إضافة الرصيد", credAlready:"تمت إضافة هذه الدفعة مسبقاً.", credNotPaid:"لم تكتمل عملية الدفع. إن خُصم منك مبلغ فانتظر قليلاً ثم افتح هذه الصفحة.", credPayFail:"تعذّر بدء الدفع. حاول مرة أخرى.", credLoadFail:"تعذّر تحميل الباقات. تحقق من الاتصال.",
+  errCredit:"انتهى رصيدك. اشترِ رصيداً للمتابعة.", errAuth:"انتهت جلستك. سجّل الدخول من جديد.", credNeed:"تحتاج إلى 🪙{n} على الأقل. اشترِ رصيداً.",
+  rWelcome:"هدية الترحيب", rPurchase:"شراء", rInterpret:"تفسير سؤال", rChat:"رسالة محادثة", rRefund:"استرجاع", rAdmin:"من المشرف",
+  adStRev:"الإيرادات (₦)", adGrant:"إضافة رصيد", adGrantAsk:"كم رصيداً تضيف؟ (السالب يخصم)", adGranted:"تم تحديث الرصيد.",
+  keyBad:"هذا ليس مفتاح Gemini API. يبدأ بـ AIza أو AQ. انسخه من aistudio.google.com/apikey.",
+  errBanned:"تم إيقاف حسابك. تواصل مع المشرف.",
+  sSensorHelp:"افتح Chrome ⋮ ← الإعدادات ← إعدادات الموقع ← مستشعرات الحركة، واختر السماح ثم أعد المحاولة. إن لم يكن في هاتفك بوصلة فاستخدم الدرجات المعروضة.",
+  mother:"أم", lang:"ar",
+  guideBody:"<b>1.</b> اكتب الاسم (والسؤال إن شئت).<br><b>2.</b> اضرب الأمهات الأربع (الأم 1 على اليمين): المس كل سطر لنقطة أو نقطتين، أو 'عشوائي'.<br><b>3.</b> اضغط اضرب الرمل لترى البيوت الستة عشر.<br><b>4.</b> اضغط فسّر للمحادثة مع الذكاء الاصطناعي. تحتاج إلى مفتاح Gemini الخاص بك (🔑).",
+  aiLang:"Arabic (العربية)", sysIntro:"أنت خبير في علم الرمل. استخدم الأسماء المعروفة للأشكال الستة عشر." }
+};
+    const t2 = k => (T1[LANG] && T1[LANG][k]) || T1.ha[k] || k;
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const FIG = {};
+    Object.keys(figuresDB).forEach(k => { FIG[k] = { ha: figuresDB[k].name, en: FIG_LAT[k] || figuresDB[k].name, ar: figuresDB[k].arabic }; });
+    const fname = f => f[LANG] || f.ha;
+    let view = 'home';
+    function toast(m) { showNotification(m, false); }
+    function failToast(def) { toast(def); }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openGuide() { document.getElementById('guideBody').innerHTML = t2('guideBody'); openModal('guide-modal'); }
+    function closeGuide() { closeModal('guide-modal'); }
+    function openDrawer() { document.getElementById('navAdmin').classList.toggle('hidden', document.getElementById('adminBtn').classList.contains('hidden')); document.getElementById('dBack').classList.remove('hidden'); document.getElementById('drawer').classList.remove('-translate-x-full'); }
+    function closeDrawer() { document.getElementById('dBack').classList.add('hidden'); document.getElementById('drawer').classList.add('-translate-x-full'); }
+    function applyT1() {
+        document.querySelectorAll('[data-t]').forEach(e => e.textContent = t2(e.dataset.t));
+        document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t2(e.dataset.ph));
+        if (view === 'dict') renderDict(); if (view === 'fchats') renderChats(); if (view === 'home') { homeSig = ''; tickHome(); } if (view === 'salat') renderSalat();
+    }
+    const _setLang = setLang;
+    setLang = function (l) { _setLang(l); applyT1(); };
+    const _setCredits = setCredits;
+    setCredits = function (n) { _setCredits(n); document.querySelectorAll('.credBal').forEach(e => e.textContent = n); };
+function dotsHtml(p, cls = 'w-2.5 h-2.5', gap = 'gap-1.5') {
+  return p.map(v => v === 1 ? `<div class="flex justify-center"><span class="${cls} rounded-full bg-white"></span></div>` : `<div class="flex justify-center ${gap}"><span class="${cls} rounded-full bg-white"></span><span class="${cls} rounded-full bg-white"></span></div>`).join('');
+}
+function renderDict() {
+  $('dictGrid').innerHTML = Object.entries(FIG).map(([k, f]) => `<div class="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+    <div class="w-11 py-2 rounded-xl bg-[#0B132B] flex flex-col gap-1 shrink-0">${dotsHtml(k.split('').map(Number), 'w-2 h-2', 'gap-1.5')}</div>
+    <div class="min-w-0"><div class="font-black text-xs truncate">${esc(fname(f))}</div><div class="text-[11px] font-semibold text-[#1F6B43] truncate">${esc(LANG === 'ar' ? f.en : f.ar)}</div></div></div>`).join('');
+}
+
+// ================= FRIENDS CHAT (Supabase `profiles` + `messages` + `blocks` + `reports`) =================
+let ME = null, profiles = {}, fmsgs = new Map(), blocked = new Set(), openPeer = null, rtChan = null, ensuring = null, seenMap = {}, rec = null, curAudio = null;
+try { seenMap = JSON.parse(localStorage.getItem('geo_seen') || '{}'); } catch (e) {}
+const saveSeen = () => { try { localStorage.setItem('geo_seen', JSON.stringify(seenMap)); } catch (e) {} };
+const seenKey = k => ME.id + ':' + k;
+const peerKey = m => m.receiver_id == null ? 'all' : (m.sender_id === ME.id ? m.receiver_id : m.sender_id);
+const locale = () => LANG === 'ar' ? 'ar' : LANG === 'en' ? 'en-GB' : 'ha-NG';
+const hhmm = d => new Date(d).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+const nameOf = id => ME && id === ME.id ? t2('you') : ((profiles[id] && profiles[id].username) || '…');
+const initial = n => (String(n || '?').trim()[0] || '?').toUpperCase();
+const vis = m => !blocked.has(m.sender_id);
+const fmtSecs = n => { n = Math.max(0, Math.round(n || 0)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+const preview = m => m.kind === 'voice' ? t2('fcVoice') : m.body;
+
+function avatarHtml(id, name, cls) {
+  const p = profiles[id];
+  if (p && p.avatar_url) return `<img src="${esc(p.avatar_url)}" alt="" class="${cls} rounded-full object-cover shrink-0">`;
+  return `<div class="${cls} rounded-full bg-[#1F6B43] text-white flex items-center justify-center font-black shrink-0">${esc(initial(name))}</div>`;
+}
+function updateMyAvatar() {
+  const e = $('dAv'); if (!e) return;
+  e.innerHTML = ME && ME.avatar ? `<img src="${esc(ME.avatar)}" alt="" class="w-full h-full object-cover">` : (ME ? esc(initial(ME.username)) : '');
+}
+function ensureProfile(session) {
+  if (ME && !ME.noTable && ME.id === session.user.id) return Promise.resolve();
+  if (ensuring) return ensuring;
+  ensuring = (async () => {
+    try {
+      const uid = session.user.id, fallback = ((session.user.user_metadata && session.user.user_metadata.full_name) || (session.user.email || 'user').split('@')[0]).slice(0, 40);
+      let { data, error } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+      if (error) { ME = { id: uid, username: fallback, noTable: true }; return; }
+      if (!data) { const r = await sb.from('profiles').insert({ id: uid, username: fallback }).select().single(); data = r.data || { id: uid, username: fallback }; }
+      ME = { id: uid, username: data.username, avatar: data.avatar_url || '' };
+      updateMyAvatar(); await loadBlocked(); subscribeRT(); await loadProfiles(); await loadRecent();
+    } finally { ensuring = null; }
+  })();
+  return ensuring;
+}
+function subscribeRT() {
+  if (rtChan || !sb) return;
+  rtChan = sb.channel('geo-msgs')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => onNewMsg(p.new))
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, p => onDelMsg(p.old))
+    .subscribe();
+}
+async function loadBlocked() {
+  const { data, error } = await sb.from('blocks').select('blocked_id').eq('blocker_id', ME.id);
+  blocked = new Set(error || !data ? [] : data.map(x => x.blocked_id));
+}
+async function loadProfiles() {
+  let r = await sb.from('profiles').select('id,username,avatar_url').limit(1000);
+  if (r.error) r = await sb.from('profiles').select('id,username').limit(1000);
+  if (r.data) r.data.forEach(p => profiles[p.id] = p);
+  if (ME && profiles[ME.id]) { ME.avatar = profiles[ME.id].avatar_url || ME.avatar || ''; updateMyAvatar(); }
+}
+async function loadRecent() {
+  const { data, error } = await sb.from('messages').select('*').or(`receiver_id.is.null,sender_id.eq.${ME.id},receiver_id.eq.${ME.id}`).order('created_at', { ascending: false }).limit(500);
+  if (error || !data) return;
+  const last = {}; data.forEach(m => { fmsgs.set(m.id, m); const k = peerKey(m), ts = new Date(m.created_at).getTime(); if (!last[k] || ts > last[k]) last[k] = ts; });
+  let ch = false; for (const k in last) if (seenMap[seenKey(k)] == null) { seenMap[seenKey(k)] = last[k]; ch = true; }
+  if (ch) saveSeen(); updateChatDot();
+}
+function unreadMap() {
+  const u = {}; if (!ME) return u;
+  fmsgs.forEach(m => { if (m.sender_id !== ME.id && vis(m)) { const k = peerKey(m); if (new Date(m.created_at).getTime() > (seenMap[seenKey(k)] || 0)) u[k] = (u[k] || 0) + 1; } });
+  return u;
+}
+function updateChatDot() { const d = $('chatDot'); if (d) d.classList.toggle('hidden', !Object.keys(unreadMap()).length); }
+function markSeen(k) {
+  let mx = 0; fmsgs.forEach(m => { if (peerKey(m) === k) { const ts = new Date(m.created_at).getTime(); if (ts > mx) mx = ts; } });
+  if (mx) { seenMap[seenKey(k)] = mx; saveSeen(); } updateChatDot();
+}
+function onNewMsg(m) {
+  if (!ME || fmsgs.has(m.id)) return;
+  if (m.receiver_id != null && m.sender_id !== ME.id && m.receiver_id !== ME.id) return;
+  fmsgs.set(m.id, m);
+  if (!vis(m)) return;
+  if (!profiles[m.sender_id]) loadProfiles().then(() => { if (view === 'fchat') renderConv(); if (view === 'fchats') renderChats(); });
+  const k = peerKey(m);
+  if (view === 'fchat' && openPeer === k) { appendMsg(m); if (m.sender_id !== ME.id) markSeen(k); }
+  else if (m.sender_id !== ME.id) { if (!document.hidden) toast('💬 ' + nameOf(m.sender_id) + ': ' + preview(m).slice(0, 40)); }
+  if (m.sender_id !== ME.id && (document.hidden || !(view === 'fchat' && openPeer === k))) notify('💬 ' + nameOf(m.sender_id), preview(m).slice(0, 80), 'chat-' + k);
+  if (view === 'fchats') renderChats(); updateChatDot();
+}
+function removeMsgLocal(id) { fmsgs.delete(id); const e = $('fLog').querySelector(`[data-id="${id}"]`); if (e) e.remove(); if (view === 'fchats') renderChats(); updateChatDot(); }
+function onDelMsg(old) { if (old && old.id != null && fmsgs.has(old.id)) removeMsgLocal(old.id); }
+async function loadChats() {
+  if (!ME || ME.noTable) { const { data: { session } } = await sb.auth.getSession(); if (session) { ME = null; await ensureProfile(session); } }
+  if (!ME || ME.noTable) { $('fList').innerHTML = `<p class="text-center text-slate-600 dark:text-slate-300 py-6 text-sm">${t2('fcSetup')}</p>`; return; }
+  renderChats(); await Promise.all([loadProfiles(), loadRecent()]); if (view === 'fchats') renderChats();
+}
+function renderChats() {
+  if (!ME || ME.noTable) return;
+  const q = ($('fSearch').value || '').trim().toLowerCase(), last = {}, unr = unreadMap();
+  fmsgs.forEach(m => { if (!vis(m)) return; const k = peerKey(m), ts = new Date(m.created_at).getTime(); if (!last[k] || ts > last[k].ts) last[k] = { m, ts }; });
+  const people = Object.entries(profiles).filter(([id]) => id !== ME.id && !blocked.has(id)).map(([id, p]) => ({ k: id, name: p.username }));
+  people.sort((a, b) => ((last[b.k] && last[b.k].ts) || 0) - ((last[a.k] && last[a.k].ts) || 0) || a.name.localeCompare(b.name));
+  const rows = [{ k: 'all', name: t2('fcAll'), group: true }, ...people].filter(x => !q || x.name.toLowerCase().includes(q));
+  $('fList').innerHTML = rows.map(x => {
+    const l = last[x.k], u = unr[x.k] || 0;
+    const prev = l ? ((l.m.sender_id === ME.id ? t2('you') + ': ' : (x.group ? nameOf(l.m.sender_id) + ': ' : '')) + preview(l.m)) : (x.group ? t2('fcAllSub') : '');
+    const av = x.group ? `<div class="w-11 h-11 rounded-full bg-[#1F6B43] text-white flex items-center justify-center text-lg shrink-0">👥</div>` : avatarHtml(x.k, x.name, 'w-11 h-11 text-lg');
+    return `<button type="button" onclick="openConv('${x.k}')" class="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-start active:scale-[.98] transition">
+      ${av}
+      <div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><span class="font-extrabold text-sm truncate">${esc(x.name)}</span><span class="text-[10px] text-slate-400 shrink-0">${l ? hhmm(l.m.created_at) : ''}</span></div>
+      <div class="flex justify-between gap-2 items-center"><span class="text-xs text-slate-500 dark:text-slate-400 truncate">${esc(prev)}</span>${u ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#1F6B43] text-white text-[11px] font-bold flex items-center justify-center shrink-0">${u}</span>` : ''}</div></div></button>`;
+  }).join('');
+}
+async function openConv(k) {
+  openPeer = k; const isAll = k === 'all', nm = isAll ? t2('fcAll') : nameOf(k), p = profiles[k];
+  $('fName').textContent = nm; $('fSub').textContent = isAll ? t2('fcAllSub') : '';
+  $('fAv').innerHTML = isAll ? '👥' : (p && p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="" class="w-full h-full object-cover">` : esc(initial(nm)));
+  $('fBlockBtn').classList.toggle('hidden', isAll);
+  $('fLog').innerHTML = ''; go('fchat'); openPeer = k;
+  let q = sb.from('messages').select('*');
+  q = isAll ? q.is('receiver_id', null) : q.or(`and(sender_id.eq.${ME.id},receiver_id.eq.${k}),and(sender_id.eq.${k},receiver_id.eq.${ME.id})`);
+  const { data } = await q.order('created_at', { ascending: false }).limit(200);
+  if (data) data.forEach(m => fmsgs.set(m.id, m));
+  if (openPeer === k) { renderConv(); markSeen(k); }
+}
+function renderConv() {
+  const k = openPeer; if (k == null || !ME) return; const log = $('fLog'); log.innerHTML = '';
+  const list = []; fmsgs.forEach(m => { if (peerKey(m) === k && vis(m)) list.push(m); });
+  list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+  if (!list.length) log.innerHTML = `<p class="text-center text-slate-500 py-6 text-sm">${t2('fcEmpty')}</p>`;
+  else list.forEach(appendMsg);
+  scrollDown();
+}
+function scrollDown() { const l = $('fLog'); l.scrollTop = l.scrollHeight; window.scrollTo({ top: document.body.scrollHeight }); }
+function appendMsg(m) {
+  if (!vis(m)) return;
+  const log = $('fLog'); if (log.firstElementChild && log.firstElementChild.tagName === 'P') log.innerHTML = '';
+  const mine = m.sender_id === ME.id, d = document.createElement('div'); d.dataset.id = m.id;
+  d.className = 'flex ' + (mine ? 'justify-end' : 'justify-start');
+  const nm = (!mine && openPeer === 'all') ? `<div class="text-[11px] font-extrabold text-[#1F6B43] dark:text-[#7FCBA0] mb-0.5">${esc(nameOf(m.sender_id))}</div>` : '';
+  const body = m.kind === 'voice'
+    ? `<div class="flex items-center gap-2 min-w-[150px]"><button type="button" onclick="event.stopPropagation();playVoice(this,'${esc(m.media_path)}')" class="w-9 h-9 rounded-full font-bold ${mine ? 'bg-white/25 text-white' : 'bg-[#1F6B43] text-white'}">▶</button><div class="text-xs ltr-lock">🎤 ${fmtSecs(m.media_secs)}</div></div>`
+    : `<div class="whitespace-pre-wrap break-words">${esc(m.body)}</div>`;
+  const bt = 'px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+  const acts = mine ? `<button onclick="delMsg(${m.id})" class="${bt}">🗑 ${t2('fcDelete')}</button>`
+    : `<button onclick="reportMsg(${m.id})" class="${bt}">🚩 ${t2('fcReport')}</button><button onclick="blockUser('${m.sender_id}')" class="${bt}">🚫 ${t2('fcBlock')}</button>`;
+  d.innerHTML = `<div class="max-w-[82%]"><div onclick="this.nextElementSibling.classList.toggle('hidden')" class="px-3 py-1.5 rounded-2xl text-sm shadow-sm ${mine ? 'bg-[#1F6B43] text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${nm}${body}<div class="text-[10px] text-end opacity-70 mt-0.5">${hhmm(m.created_at)}${mine ? ' ✓' : ''}</div></div><div class="hidden flex gap-1.5 mt-1 text-[11px] font-bold ${mine ? 'justify-end' : ''}">${acts}</div></div>`;
+  log.appendChild(d); scrollDown();
+}
+async function sendFriend() {
+  const inp = $('fIn'), v = inp.value.trim(); if (!v || !ME || openPeer == null) return;
+  inp.value = ''; inp.focus();
+  const { data, error } = await sb.from('messages').insert({ sender_id: ME.id, receiver_id: openPeer === 'all' ? null : openPeer, body: v.slice(0, 2000) }).select().single();
+  if (error || !data) { inp.value = v; return failToast(t2('fcFail')); }
+  if (!fmsgs.has(data.id)) { fmsgs.set(data.id, data); appendMsg(data); }
+}
+// ---- delete / report / block ----
+async function delMsg(id) {
+  const m = fmsgs.get(id); if (!m || m.sender_id !== ME.id || !confirm(t2('fcDelQ'))) return;
+  const { error } = await sb.from('messages').delete().eq('id', id); if (error) return toast(error.message);
+  if (m.media_path) sb.storage.from('voice').remove([m.media_path]); removeMsgLocal(id);
+}
+async function reportMsg(id) {
+  const m = fmsgs.get(id); if (!m) return; const r = prompt(t2('fcReportQ')); if (r === null) return;
+  const { error } = await sb.from('reports').insert({ reporter_id: ME.id, reported_id: m.sender_id, message_id: id, reason: (r || '').slice(0, 300) });
+  toast(error ? error.message : t2('fcReported'));
+}
+async function blockUser(id) {
+  if (!id || id === ME.id || !confirm(t2('fcBlockQ'))) return;
+  const { error } = await sb.from('blocks').insert({ blocker_id: ME.id, blocked_id: id });
+  if (error && !/duplicate|already/i.test(error.message)) return toast(error.message);
+  blocked.add(id); toast(t2('fcBlocked'));
+  if (view === 'fchat' && openPeer === id) go('fchats'); else if (view === 'fchat') renderConv();
+  if (view === 'fchats') renderChats(); updateChatDot();
+}
+async function unblockUser(id) {
+  const { error } = await sb.from('blocks').delete().eq('blocker_id', ME.id).eq('blocked_id', id); if (error) return toast(error.message);
+  blocked.delete(id); renderBlocked(); if (view === 'fchats') renderChats(); updateChatDot(); toast(t2('fcUnblocked'));
+}
+function renderBlocked() {
+  const ids = [...blocked];
+  $('blockList').innerHTML = ids.length ? ids.map(id => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="font-bold text-sm truncate">${esc(nameOf(id))}</span><button onclick="unblockUser('${id}')" class="px-3 py-1.5 rounded-lg bg-[#1F6B43] text-white text-xs font-bold">${t2('fcUnblock')}</button></div>`).join('') : `<p class="text-center text-sm text-slate-500 py-4">${t2('fcNoBlocked')}</p>`;
+}
+async function openBlocked() {
+  if (!ME || ME.noTable) return toast(t2('fcSetup'));
+  await loadBlocked(); await loadProfiles(); renderBlocked(); openModal('blockModal');
+}
+// ---- voice notes ----
+function resetRecUi() { $('recBar').classList.add('hidden'); $('fIn').classList.remove('hidden'); $('micBtn').textContent = '🎤'; $('micBtn').classList.remove('bg-red-600', 'text-white'); }
+async function toggleRec() {
+  if (rec) return stopRec(true);
+  if (!ME || openPeer == null) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast(t2('fcNoMic'));
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast(t2('fcNoMic')); }
+  const mt = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported(x)) || '';
+  const mr = new MediaRecorder(st, mt ? { mimeType: mt } : {});
+  rec = { mr, st, chunks: [], t0: Date.now(), mime: mr.mimeType || mt || 'audio/webm', send: false, peer: openPeer, timer: null };
+  mr.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+  mr.onstop = onRecStop; mr.start();
+  $('recBar').classList.remove('hidden'); $('fIn').classList.add('hidden'); $('micBtn').textContent = '⏹'; $('micBtn').classList.add('bg-red-600', 'text-white');
+  rec.timer = setInterval(() => { if (!rec) return; const sec = (Date.now() - rec.t0) / 1000; $('recTime').textContent = fmtSecs(sec); if (sec >= 120) stopRec(true); }, 250);
+}
+function stopRec(send) { if (!rec) return; rec.send = send; try { rec.mr.stop(); } catch (e) { rec = null; resetRecUi(); } }
+function cancelRec() { stopRec(false); }
+async function onRecStop() {
+  const r = rec; rec = null; if (!r) return; clearInterval(r.timer); r.st.getTracks().forEach(x => x.stop()); resetRecUi();
+  const secs = (Date.now() - r.t0) / 1000; if (!r.send || secs < 1 || !r.chunks.length) return;
+  await sendVoice(new Blob(r.chunks, { type: r.mime }), Math.round(secs), r.mime, r.peer);
+}
+async function sendVoice(blob, secs, mime, peer) {
+  const ext = /mp4/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : 'webm', path = `${ME.id}/${Date.now()}.${ext}`;
+  const up = await sb.storage.from('voice').upload(path, blob, { contentType: mime.split(';')[0] });
+  if (up.error) return toast(t2('fcVoiceFail'));
+  const { data, error } = await sb.from('messages').insert({ sender_id: ME.id, receiver_id: peer === 'all' ? null : peer, body: '🎤', kind: 'voice', media_path: path, media_secs: secs }).select().single();
+  if (error || !data) { sb.storage.from('voice').remove([path]); return failToast(t2('fcVoiceFail')); }
+  if (!fmsgs.has(data.id)) { fmsgs.set(data.id, data); if (view === 'fchat' && openPeer === peer) appendMsg(data); }
+}
+async function playVoice(btn, path) {
+  if (curAudio && curAudio.path === path) { if (curAudio.a.paused) { curAudio.a.play(); btn.textContent = '❚❚'; } else { curAudio.a.pause(); btn.textContent = '▶'; } return; }
+  if (curAudio) { curAudio.a.pause(); if (curAudio.btn) curAudio.btn.textContent = '▶'; }
+  const { data, error } = await sb.storage.from('voice').createSignedUrl(path, 3600); if (error || !data) return toast(t2('fcVoiceFail'));
+  const a = new Audio(data.signedUrl); curAudio = { a, path, btn }; a.onended = () => { btn.textContent = '▶'; };
+  a.play().then(() => { btn.textContent = '❚❚'; }).catch(() => toast(t2('fcVoiceFail')));
+}
+// ---- profile ----
+async function pickAvatar(inp) {
+  const f = inp.files && inp.files[0]; inp.value = ''; if (!f || !ME || ME.noTable) return;
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
+    const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'), m = Math.min(img.width, img.height);
+    g.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85)), path = `${ME.id}/avatar.jpg`;
+    const up = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' }); if (up.error) throw up.error;
+    const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+    const r = await sb.from('profiles').update({ avatar_url: url }).eq('id', ME.id); if (r.error) throw r.error;
+    ME.avatar = url; profiles[ME.id] = Object.assign({ id: ME.id, username: ME.username }, profiles[ME.id], { avatar_url: url }); updateMyAvatar(); toast(t2('fcPhotoDone'));
+  } catch (e) { toast(t2('fcPhotoFail')); }
+}
+async function changeName() {
+  if (!ME || ME.noTable) return toast(t2('fcSetup'));
+  const n = (prompt(t2('fcNamePrompt'), ME.username) || '').trim().slice(0, 40); if (!n || n === ME.username) return;
+  const { error } = await sb.from('profiles').update({ username: n }).eq('id', ME.id);
+  if (error) return toast(error.message); ME.username = n; profiles[ME.id] = Object.assign({}, profiles[ME.id], { id: ME.id, username: n }); updateMyAvatar(); toast(t2('saved'));
+}
+
+// ================= HOME: CLOCK + CHAUGHADIYA =================
+// Planetary hours ("Chogadiya"): 12 day hours + 12 night hours, Chaldean order, ruled from the weekday planet
+const PL = [
+  { en: 'SATURN', tr: 'ZOHAL', ar: 'زحل', q: 'bad' }, { en: 'JUPITER', tr: 'MUSHTARI', ar: 'المشتري', q: 'ex' }, { en: 'MARS', tr: 'MIRRIKH', ar: 'المريخ', q: 'bad' },
+  { en: 'SUN', tr: 'SHAMS', ar: 'الشمس', q: 'good' }, { en: 'VENUS', tr: 'ZOHRA', ar: 'الزهرة', q: 'ex' }, { en: 'MERCURY', tr: 'OTARID', ar: 'عطارد', q: 'norm' }, { en: 'MOON', tr: 'QAMAR', ar: 'القمر', q: 'good' }
+];
+const RULER = [3, 6, 2, 5, 1, 4, 0];                       // Sun, Mon, Tue, Wed, Thu, Fri, Sat → index in PL
+const QCOL = { ex: '#4ADE80', good: '#60A5FA', norm: '#D1D5DB', bad: '#F87171' };
+const plName = p => LANG === 'ar' ? p.ar : p.tr + ' / ' + p.en;
+let chTab = null;
+let GEO = null, askedLoc = false, homeTimer = null, homeSig = '', clockBuilt = false;
+try { GEO = JSON.parse(localStorage.getItem('geo_loc') || 'null'); } catch (e) {}
+const pad2 = n => String(n).padStart(2, '0');
+const hm = ms => { const d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+
+function sunCalc(date, lat, lon, isRise) {            // Almanac sunrise equation → local epoch ms
+  const D = Math.PI / 180, y = date.getFullYear();
+  const N = Math.floor((Date.UTC(y, date.getMonth(), date.getDate()) - Date.UTC(y, 0, 0)) / 864e5);
+  const lh = lon / 15, tt = N + ((isRise ? 6 : 18) - lh) / 24, M = 0.9856 * tt - 3.289;
+  let L = M + 1.916 * Math.sin(M * D) + 0.020 * Math.sin(2 * M * D) + 282.634; L = ((L % 360) + 360) % 360;
+  let RA = Math.atan(0.91764 * Math.tan(L * D)) / D; RA = ((RA % 360) + 360) % 360;
+  RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90; RA /= 15;
+  const sd = 0.39782 * Math.sin(L * D), cd = Math.cos(Math.asin(sd));
+  const ch = (Math.cos(90.833 * D) - sd * Math.sin(lat * D)) / (cd * Math.cos(lat * D));
+  if (ch > 1 || ch < -1) return null;
+  let H = (isRise ? 360 - Math.acos(ch) / D : Math.acos(ch) / D) / 15;
+  const T = H + RA - 0.06571 * tt - 6.622;
+  let loc = (((T - lh) % 24) + 24) % 24 - date.getTimezoneOffset() / 60; loc = ((loc % 24) + 24) % 24;
+  return new Date(y, date.getMonth(), date.getDate(), 0, 0, 0).getTime() + loc * 36e5;
+}
+function getSun(day) {
+  if (GEO) { const r = sunCalc(day, GEO.lat, GEO.lon, true), s = sunCalc(day, GEO.lat, GEO.lon, false); if (r && s && s > r) return { rise: r, set: s, approx: false }; }
+  return { rise: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 6).getTime(), set: new Date(day.getFullYear(), day.getMonth(), day.getDate(), 18).getTime(), approx: true };
+}
+function chIsNight(now) { const t0 = now.getTime(), sn = getSun(new Date(now.getFullYear(), now.getMonth(), now.getDate())); return !(t0 >= sn.rise && t0 < sn.set); }
+function chHalf(now, night) {
+  const t0 = now.getTime(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), today = getSun(d0);
+  let start, end, wd;
+  if (!night) { start = today.rise; end = today.set; wd = d0.getDay(); }
+  else if (t0 < today.rise) { const y = new Date(d0); y.setDate(y.getDate() - 1); start = getSun(y).set; end = today.rise; wd = y.getDay(); }
+  else { const n = new Date(d0); n.setDate(n.getDate() + 1); start = today.set; end = getSun(n).rise; wd = d0.getDay(); }
+  const len = (end - start) / 12, off = night ? 12 : 0;
+  return { sun: today, list: Array.from({ length: 12 }, (_, i) => ({ p: PL[(RULER[wd] + off + i) % 7], from: start + i * len, to: start + (i + 1) * len })) };
+}
+const fmt12 = ms => { const d = new Date(ms); let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return pad2(h) + ':' + pad2(d.getMinutes()) + ' ' + ap; };
+function setChTab(x) { chTab = x; homeSig = ''; tickHome(); }
+function buildClock() {
+  if (clockBuilt) return; clockBuilt = true; let h = '';
+  for (let i = 0; i < 60; i++) { const big = i % 5 === 0, a = i * 6 * Math.PI / 180, r1 = big ? 78 : 84, r2 = 90;
+    h += `<line x1="${100 + r1 * Math.sin(a)}" y1="${100 - r1 * Math.cos(a)}" x2="${100 + r2 * Math.sin(a)}" y2="${100 - r2 * Math.cos(a)}" stroke="${big ? '#F5C542' : '#6b7a70'}" stroke-width="${big ? 3 : 1}"/>`; }
+  [[12, 100, 68], [3, 132, 104], [6, 100, 140], [9, 68, 104]].forEach(([n, x, y]) => h += `<text x="${x}" y="${y}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${n}</text>`);
+  $('clkTicks').innerHTML = h;
+}
+function renderHomeInfo(now) {
+  const loc = locale();
+  try { $('hDate').textContent = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { $('hDate').textContent = now.toDateString(); }
+  try { $('hHijri').textContent = new Intl.DateTimeFormat((LANG === 'ar' ? 'ar-SA' : 'en') + '-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(now); } catch (e) { $('hHijri').textContent = ''; }
+  const t0 = now.getTime(), night = chTab ? chTab === 'night' : chIsNight(now), Hf = chHalf(now, night);
+  $('chTabD').className = 'py-2.5 ' + (!night ? 'bg-[#1F6B43] text-white border-b-2 border-amber-400' : 'text-slate-400 bg-white/5');
+  $('chTabN').className = 'py-2.5 ' + (night ? 'bg-[#1F6B43] text-white border-b-2 border-amber-400' : 'text-slate-400 bg-white/5');
+  $('chList').innerHTML = Hf.list.map(x => { const on = t0 >= x.from && t0 < x.to;
+    return `<div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-white/10 ${on ? 'bg-amber-300/25' : ''}"><span class="text-[13px] tabular-nums ltr-lock text-slate-100">${fmt12(x.from)} - ${fmt12(x.to)}</span><span class="text-[13px] font-extrabold text-end" style="color:${QCOL[x.p.q]}">${plName(x.p)}</span></div>`; }).join('');
+  const cty = CTRY && GEO && CTRY.key === geoKey() ? (CTRY.city || '') : '', place = [cty, countryName()].filter(Boolean).join(', ');
+  let dl; try { dl = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { dl = now.toDateString(); }
+  $('chFoot').textContent = dl + (place ? ' - ' + place : '');
+  $('chRise').textContent = '🌅 ' + t2('chRise') + ' ' + hm(Hf.sun.rise); $('chSet').textContent = '🌇 ' + t2('chSet') + ' ' + hm(Hf.sun.set);
+  $('chNote').textContent = Hf.sun.approx ? t2('chApprox') : t2('chLoc');
+  renderHomeSalat(now);
+}
+let CTRY = null, ctryCache = '';
+try { CTRY = JSON.parse(localStorage.getItem('geo_ctry') || 'null'); } catch (e) {}
+const geoKey = () => GEO ? GEO.lat.toFixed(1) + ',' + GEO.lon.toFixed(1) : '';
+function countryName() {
+  if (!CTRY || !GEO || CTRY.key !== geoKey()) return '';
+  const ck = LANG + CTRY.code; if (ctryCache.startsWith(ck + '|')) return ctryCache.slice(ck.length + 1);
+  let n = CTRY.name || '';
+  try { const x = new Intl.DisplayNames([LANG], { type: 'region' }).of(CTRY.code); if (x && x !== CTRY.code) n = x; } catch (e) {}
+  ctryCache = ck + '|' + n; return n;
+}
+async function lookupCountry() {
+  if (!GEO || (CTRY && CTRY.key === geoKey() && CTRY.city !== undefined)) return;
+  const key = geoKey();
+  try {
+    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${GEO.lat}&longitude=${GEO.lon}&localityLanguage=en`);
+    if (!r.ok) return; const d = await r.json();
+    if (d && d.countryCode) { CTRY = { key, code: d.countryCode, name: d.countryName || '', city: d.city || d.locality || '' }; ctryCache = ''; try { localStorage.setItem('geo_ctry', JSON.stringify(CTRY)); } catch (e) {} homeSig = ''; if (view === 'home') tickHome(); }
+  } catch (e) {}
+}
+function tzLabel() {
+  let n = ''; try { n = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  n = countryName() || n.split('/').pop().replace(/_/g, ' ');
+  const off = -new Date().getTimezoneOffset(), a = Math.abs(off);
+  return '🌍 ' + (n ? n + ' · ' : '') + 'UTC' + (off < 0 ? '-' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + pad2(a % 60) : '');
+}
+function tickHome() {
+  buildClock(); const now = new Date(), h = now.getHours(), m = now.getMinutes(), sc = now.getSeconds();
+  $('hH').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5} 100 100)`);
+  $('hM').setAttribute('transform', `rotate(${m * 6 + sc * 0.1} 100 100)`);
+  $('hS').setAttribute('transform', `rotate(${sc * 6} 100 100)`);
+  $('hTime').textContent = pad2(h) + ':' + pad2(m) + ':' + pad2(sc);
+  const tz = tzLabel(), sig = LANG + '|' + m + '|' + (GEO ? GEO.lat.toFixed(2) + GEO.lon.toFixed(2) : 0) + '|' + tz;
+  if (sig !== homeSig) { homeSig = sig; $('hTz').textContent = tz; try { renderHomeInfo(now); } catch (e) { console.error(e); } }
+}
+function startHome() { stopHome(); homeSig = ''; tickHome(); lookupCountry(); homeTimer = setInterval(tickHome, 1000); if ($('auth-modal').classList.contains('hidden')) askLoc(); }
+function stopHome() { if (homeTimer) { clearInterval(homeTimer); homeTimer = null; } }
+function askLoc() {
+  if (askedLoc || !navigator.geolocation) return; askedLoc = true;
+  navigator.geolocation.getCurrentPosition(p => { GEO = { lat: p.coords.latitude, lon: p.coords.longitude }; try { localStorage.setItem('geo_loc', JSON.stringify(GEO)); } catch (e) {} homeSig = ''; if (view === 'home') tickHome(); lookupCountry(); }, () => {}, { timeout: 8000, maximumAge: 6e5 });
+}
+
+async function enableNotif() {
+  closeDrawer();
+  if (!('Notification' in window)) return toast(t2('notifNo'));
+  let p = Notification.permission;
+  if (p === 'denied') return toast(t2('notifOff'));
+  if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) { p = Notification.permission; } }
+  if (p !== 'granted') return toast(t2('notifOff'));
+  toast(t2('notifOn'));
+  const ok = await notify('🔔 ' + (t2('navNotif') || 'Notifications'), t2('notifOn'), 'test');
+  if (!ok) toast('⚠️ ' + (LANG === 'ha' ? 'An ba da izini, amma wayarka ba ta nuna sanarwa ba. Ka duba: Settings › Apps › Chrome (ko manhajar) › Notifications, ka kunna.' : 'Permission granted, but the phone did not show it. Check Settings › Apps › Chrome (or the app) › Notifications and turn them on.'));
+}
+async function notify(title, body, tag) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+  const opts = { body, tag, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [120, 60, 120] };
+  try {
+    if (navigator.serviceWorker) {
+      const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 2500))]);
+      if (reg && reg.showNotification) { await reg.showNotification(title, opts); return true; }
+    }
+  } catch (e) {}
+  try { new Notification(title, opts); return true; } catch (e) {}
+  return false;
+}
+
+// ================= PRAYER TIMES + QIBLA =================
+const PM = { MWL: { f: 18, i: 17 }, Egypt: { f: 19.5, i: 17.5 }, Karachi: { f: 18, i: 18 }, ISNA: { f: 15, i: 15 }, Makkah: { f: 18.5, im: 90 } };
+let PRAY = { method: 'MWL', asr: 1 }, remindOn = false, salatTimer = null, compassH = null, compassS = null, heading = null, prayCache = { key: '', list: null };
+try { Object.assign(PRAY, JSON.parse(localStorage.getItem('geo_pray') || '{}')); remindOn = localStorage.getItem('geo_remind') === '1'; } catch (e) {}
+function prayTimes(date, lat, lon, method, asrF) {          // port of the PrayTimes.org algorithm → hours (local)
+  const R = Math.PI / 180, sn = x => Math.sin(x * R), cs = x => Math.cos(x * R), acs = x => Math.acos(x) / R, asn = x => Math.asin(x) / R, at2 = (y, x) => Math.atan2(y, x) / R, acot = x => Math.atan(1 / x) / R;
+  const fA = a => { a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; }, fH = h => { h = h - 24 * Math.floor(h / 24); return h < 0 ? h + 24 : h; };
+  let yy = date.getFullYear(), mm = date.getMonth() + 1; const dd = date.getDate(); if (mm <= 2) { yy -= 1; mm += 12; }
+  const A = Math.floor(yy / 100), B = 2 - A + Math.floor(A / 4);
+  const jd = Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) + dd + B - 1524.5 - lon / 360;
+  const sp = j => { const D = j - 2451545, g = fA(357.529 + 0.98560028 * D), q = fA(280.459 + 0.98564736 * D), L = fA(q + 1.915 * sn(g) + 0.020 * sn(2 * g)), e = 23.439 - 0.00000036 * D, RA = at2(cs(e) * sn(L), cs(L)) / 15; return { decl: asn(sn(e) * sn(L)), eq: q / 15 - fH(RA) }; };
+  const mid = t => fH(12 - sp(jd + t).eq);
+  const sat = (ang, t, ccw) => { const dc = sp(jd + t).decl, v = acs((-sn(ang) - sn(dc) * sn(lat)) / (cs(dc) * cs(lat))) / 15; return mid(t) + (ccw ? -v : v); };
+  const asr = (f, t) => { const dc = sp(jd + t).decl; return sat(-acot(f + Math.tan(Math.abs(lat - dc) * R)), t); };
+  const m = PM[method] || PM.MWL, adj = -date.getTimezoneOffset() / 60 - lon / 15;
+  const fajr = sat(m.f, 5 / 24, true) + adj, sunrise = sat(0.833, 6 / 24, true) + adj, dhuhr = mid(12 / 24) + adj, asrT = asr(asrF, 13 / 24) + adj, maghrib = sat(0.833, 18 / 24) + adj;
+  const isha = m.im ? maghrib + m.im / 60 : sat(m.i, 18 / 24) + adj;
+  return { fajr, sunrise, dhuhr, asr: asrT, maghrib, isha };
+}
+const PNAMES = [['fajr', 'pFajr'], ['sunrise', 'pSun'], ['dhuhr', 'pDhuhr'], ['asr', 'pAsr'], ['maghrib', 'pMaghrib'], ['isha', 'pIsha']];
+function prayersFor(day) {
+  if (!GEO) return null; const key = day.toDateString() + '|' + GEO.lat.toFixed(2) + GEO.lon.toFixed(2) + '|' + PRAY.method + PRAY.asr + '|' + day.getTimezoneOffset();
+  if (prayCache.key === key) return prayCache.list;
+  const r = prayTimes(day, GEO.lat, GEO.lon, PRAY.method, +PRAY.asr), d0 = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+  const list = PNAMES.map(([k, l]) => ({ k, l, ms: isFinite(r[k]) ? d0 + r[k] * 36e5 : NaN }));
+  prayCache = { key, list }; return list;
+}
+function nextPrayer(now) {
+  const t0 = now.getTime();
+  for (let i = 0; i < 2; i++) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), L = prayersFor(d); if (!L) return null; const n = L.find(x => x.k !== 'sunrise' && x.ms > t0); if (n) return n; }
+  return null;
+}
+const fmtLeft = ms => { const m = Math.max(0, Math.round(ms / 60000)); return Math.floor(m / 60) + ':' + pad2(m % 60); };
+const hmOk = ms => isFinite(ms) ? hm(ms) : '--:--';
+function renderHomeSalat(now) {
+  if (!GEO) { $('hSalat').textContent = '—'; $('hSalatT').textContent = t2('sNoLoc'); return; }
+  const n = nextPrayer(now); if (!n) { $('hSalat').textContent = '—'; $('hSalatT').textContent = ''; return; }
+  $('hSalat').textContent = t2(n.l) + '  ' + hmOk(n.ms); $('hSalatT').textContent = t2('sLeft') + ' ' + fmtLeft(n.ms - now.getTime());
+}
+function qiblaBearing() {
+  const R = Math.PI / 180, p1 = GEO.lat * R, p2 = 21.4225 * R, dl = (39.8262 - GEO.lon) * R;
+  return (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / R + 360) % 360;
+}
+function renderSalat() {
+  $('sMethod').value = PRAY.method; $('sAsr').value = String(PRAY.asr); updateRemindUi();
+  if (!GEO) { $('sNextBox').innerHTML = `<div class="text-sm font-bold mb-2">${t2('sNoLoc')}</div><button onclick="askedLoc=false;askLoc()" class="px-4 py-2 rounded-xl bg-white/20 text-sm font-bold">${t2('sAskLoc')}</button>`; $('sList').innerHTML = ''; $('qText').textContent = ''; return; }
+  const now = new Date(), n = nextPrayer(now), L = prayersFor(new Date(now.getFullYear(), now.getMonth(), now.getDate())) || [];
+  $('sNextBox').innerHTML = n ? `<div class="text-[11px] font-bold text-amber-200">${t2('sNext')}</div><div class="text-3xl font-black">${t2(n.l)} · <span class="ltr-lock inline-block">${hmOk(n.ms)}</span></div><div class="text-xs opacity-90 mt-0.5">${t2('sLeft')} <span class="ltr-lock inline-block">${fmtLeft(n.ms - now.getTime())}</span></div>` : '';
+  $('sList').innerHTML = L.map(x => { const on = n && x.k === n.k && n.ms - now.getTime() < 864e5 && prayersFor(new Date(now.getFullYear(), now.getMonth(), now.getDate())).includes(x), past = isFinite(x.ms) && x.ms < now.getTime();
+    return `<div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border ${on ? 'border-[#1F6B43] ring-2 ring-[#1F6B43]/40' : 'border-slate-200 dark:border-slate-800'} ${past && !on ? 'opacity-55' : ''}"><span class="font-extrabold text-sm">${x.k === 'sunrise' ? '🌅 ' : ''}${t2(x.l)}</span><span class="font-black tabular-nums ltr-lock">${hmOk(x.ms)}</span></div>`; }).join('');
+  const q = qiblaBearing(); $('qArrow').setAttribute('transform', `rotate(${q} 100 100)`);
+  $('cmp').setAttribute('transform', `rotate(${heading == null ? 0 : -heading} 100 100)`);
+  $('qText').textContent = t2('sQiblaDeg') + ' ' + Math.round(q) + '° ' + (heading == null ? '' : '· ' + Math.round(heading) + '°');
+}
+function setPrayOpts() { PRAY.method = $('sMethod').value; PRAY.asr = +$('sAsr').value; try { localStorage.setItem('geo_pray', JSON.stringify(PRAY)); } catch (e) {} prayCache = { key: '', list: null }; renderSalat(); homeSig = ''; }
+function startSalat() { stopSalat(); renderSalat(); salatTimer = setInterval(renderSalat, 1000); if ($('auth-modal').classList.contains('hidden')) askLoc(); }
+function stopSalat() { if (salatTimer) { clearInterval(salatTimer); salatTimer = null; } if (compassH) { window.removeEventListener('deviceorientationabsolute', compassH, true); window.removeEventListener('deviceorientation', compassH, true); compassH = null; } if (compassS) { try { compassS.stop(); } catch (e) {} compassS = null; } heading = null; }
+async function startCompass() {
+  if (compassH) return;
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') return toast(t2('sNoSensor')); } } catch (e) { return toast(t2('sNoSensor')); }
+  let got = false;
+  compassH = e => { let h = null; if (e.webkitCompassHeading != null) h = e.webkitCompassHeading; else if (e.alpha != null && (e.absolute || e.type === 'deviceorientationabsolute')) h = (360 - e.alpha) % 360; if (h != null) { heading = h; got = true; } };
+  window.addEventListener('deviceorientationabsolute', compassH, true); window.addEventListener('deviceorientation', compassH, true);
+  const fail = () => { if (compassH) { window.removeEventListener('deviceorientationabsolute', compassH, true); window.removeEventListener('deviceorientation', compassH, true); compassH = null; } toast(t2('sNoSensor') + ' ' + t2('sSensorHelp')); };
+  setTimeout(async () => {                                      // Android: fall back to the Generic Sensor API (magnetometer + accelerometer)
+    if (got) return;
+    try {
+      if (!('AbsoluteOrientationSensor' in window)) return fail();
+      for (const n of ['accelerometer', 'magnetometer', 'gyroscope']) { try { const q = await navigator.permissions.query({ name: n }); if (q.state === 'denied') return fail(); } catch (e) {} }
+      const sen = new AbsoluteOrientationSensor({ frequency: 30, referenceFrame: 'screen' });
+      sen.addEventListener('reading', () => { const q = sen.quaternion; if (!q) return; const x = q[0], y = q[1], z = q[2], w = q[3]; let h = Math.atan2(2 * (x * y - z * w), 1 - 2 * (x * x + z * z)) * 180 / Math.PI; if (h < 0) h += 360; heading = h; got = true; });
+      sen.addEventListener('error', () => { if (!got) fail(); });
+      sen.start(); compassS = sen;
+      setTimeout(() => { if (!got) fail(); }, 2500);
+    } catch (e) { fail(); }
+  }, 1500);
+}
+function updateRemindUi() { const e = $('sRemindTag'); if (e) { e.textContent = remindOn ? 'ON' : 'OFF'; e.className = 'text-xs px-2.5 py-1 rounded-full ' + (remindOn ? 'bg-[#1F6B43] text-white' : 'bg-slate-200 dark:bg-slate-800'); } }
+async function toggleRemind() {
+  remindOn = !remindOn; try { localStorage.setItem('geo_remind', remindOn ? '1' : '0'); } catch (e) {}
+  if (remindOn && 'Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+  updateRemindUi(); toast(remindOn ? t2('sRemOn') : t2('sRemOff'));
+}
+function checkRemind() {
+  if (!remindOn || !GEO) return; const now = new Date(), t0 = now.getTime(), L = prayersFor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); if (!L) return;
+  for (const x of L) { if (x.k === 'sunrise' || !isFinite(x.ms)) continue;
+    if (t0 >= x.ms && t0 < x.ms + 120000) { const id = now.toDateString() + x.k; let last = ''; try { last = localStorage.getItem('geo_lastremind') || ''; } catch (e) {} if (last === id) return;
+      try { localStorage.setItem('geo_lastremind', id); } catch (e) {} const msg = t2('sTimeFor') + ' ' + t2(x.l) + ' (' + hm(x.ms) + ')';
+      if (!document.hidden) toast('🕌 ' + msg); notify('🕌 ' + t2(x.l), msg, 'salat'); return; } }
+}
+
+    // ---- start-up ----
+    const _onload = window.onload;
+    window.onload = function () {
+        if (_onload) _onload();
+        applyT1(); go('home');
+        setInterval(checkRemind, 20000);
+        setInterval(() => {
+            if (loggedInUser && !ME && !ensuring && sb) { sb.auth.getSession().then(r => { if (r.data && r.data.session) { ensureProfile(r.data.session).then(() => { if (view === 'home') askLoc(); }); } }); }
+            else if (!loggedInUser && ME) { ME = null; profiles = {}; fmsgs.clear(); if (rtChan) { try { sb.removeChannel(rtChan); } catch (e) {} rtChan = null; } updateChatDot(); updateMyAvatar(); }
+            const mail = document.getElementById('userMail'); if (mail && loggedInUser) mail.textContent = loggedInUser.email || '';
+        }, 2500);
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'home') { askedLoc = false; homeSig = ''; tickHome(); askLoc(); } });
+    </script>
+</body>
+</html>
